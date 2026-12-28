@@ -1,0 +1,49 @@
+# TLC template design system
+
+Source of truth for the eight templates. Values live in `site/css/brand.css`, layout in `site/css/site.css`.
+Brand values are placeholders taken from the current TLC website until the final brand is approved.
+
+## Colour
+| Name | Value | Use |
+|---|---|---|
+| Night | `#2b1351` | Header, headings, river map |
+| Night deep | `#1c0b38` | Top strip, footer, button text |
+| Tide | `#7dade1` | The river, capacity bars, link underlines |
+| Tide pale | `#eaf2fb` | Alternate sections, side panels |
+| Brass | `#c39a6d` | Main buttons only |
+| Claret | `#87223c` | Focus ring, "too many guests" notice |
+
+Body text on white 13.2:1, on Tide pale 11.7:1, button text 7.1:1.
+
+## Type
+- Headings and large quotes: Libre Caslon Display
+- Smaller quotes: Libre Caslon Text
+- Everything else: Cabin, 17px body, 1.65 line height, 42rem maximum line length
+
+## Shape and spacing
+- Corner radius 6px everywhere (`--r`)
+- Content width 90rem (1440px), side margins 1.25rem on phones up to 2.25rem
+- Section padding 3.5rem on phones up to 6.5rem on desktop
+
+## Components
+| Component | Templates | Purpose |
+|---|---|---|
+| Enquiry starter | All except Contact (a button on Home's closing section) | Occasion, date and guests, carried into the contact form. Purple gradient panel with a brass edge, sunken fields and a raised button; tilts with the pointer, still while typing |
+| Guest finder | Home, Hub (Fleet) | Shows which boats suit a guest number and style of event |
+| River map | Home, Hub (Piers), Service (piers) | The real course of the Thames with 18 linked piers |
+| Capacity panel | Boat | Four capacities on one scale |
+| Photo mosaic | Service, Boat, Hub, General | Five photos, the rest open full screen |
+| Guest reviews | Home and any page with reviews | One lead review, two beside it, the rest on request |
+| Call and Enquire bar | Phones, all except Contact | Always within thumb reach |
+| Back-to-top arrow | Every page, bottom right | Appears once the banner has scrolled away, hides when the banner is back or when it would cover a form |
+| Banner film | 33 pages: every page with a film on the current site, plus banners that had no photo | TLC's own film behind the heading. Pause button always there; no autoplay with reduced motion, data saver or a 2G connection. The photo stays until the film is ready |
+| Bridge opening | Home only | Two bridge leaves lift in 3D to show the film. Once per visit, and again on refresh |
+| Swaying photo | Every other photo banner | The photo swings gently in 3D, like a boat at its mooring, with a pause button |
+| Turning photo | News post | The photo turns into place once, then leans towards the pointer |
+
+## Rules
+- Touch targets 44px or larger. Form fields 16px text or larger.
+- Real TLC photos only. No stock, no emoji icons. Icons are Lucide, 1.75 stroke.
+- One brass button per group. Second actions use the outline button.
+- Motion: banners move, the river draws once on load, photos ease on hover. All of it stops with reduced motion. Legal pages stay still.
+- Colour never carries meaning alone: the guest finder also says "Holds up to 90 guests".

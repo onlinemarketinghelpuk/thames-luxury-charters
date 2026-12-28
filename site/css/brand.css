@@ -1,0 +1,18 @@
+/* BRAND FILE. When the final brand is approved, change the values here and every page follows.
+   Colours below come from the current TLC website. */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap');
+:root{
+  --night:#2b1351;      /* headings, header, footer */
+  --night-deep:#1c0b38;
+  --tide:#7dade1;       /* the river, highlights on dark */
+  --tide-pale:#eaf2fb;  /* section backgrounds */
+  --brass:#c39a6d;      /* buttons */
+  --brass-ink:#7a5427;  /* brass as small text on white */
+  --claret:#87223c;     /* notices, focus */
+  --text:#352c44;
+  --line:#d3dcea;
+  --display:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;
+  --quote:'Libre Caslon Text',Georgia,serif;
+  --r:6px;               /* corner radius */
+  --body:'Cabin','Gill Sans',Calibri,sans-serif;
+}
