@@ -74,7 +74,9 @@ def occasion(u):
     return ''
 def planner(u=''):
     o=occasion(u); op='<option value="">Choose an occasion</option>'+''.join(f'<option{" selected" if x==o else ""}>{E(x)}</option>' for x in OCC)
-    return f'<form class="planner" action="/contact/" method="get" aria-label="Start an enquiry"><div><label for="pl-o">Occasion</label>{ic("wine")}<select id="pl-o" name="occasion">{op}</select></div><div><label for="pl-d">Preferred date</label>{ic("cal")}<input id="pl-d" name="date" type="date"></div><div><label for="pl-g">Guests</label>{ic("users")}<input id="pl-g" name="guests" type="number" inputmode="numeric" min="1" placeholder="Up to 620"></div><button class="btn">Start your enquiry</button></form>'
+    # Home shows the bar on its own, so it carries a title; at the end of other pages the heading above it does that job
+    t='' if u else '<p class="pl-t">Plan your event<small>We will send a bespoke proposal.</small></p>'
+    return f'<form class="planner{" titled" if t else ""}" action="/contact/" method="get" aria-label="Start an enquiry">{t}<div><label for="pl-o">Occasion</label>{ic("wine")}<select id="pl-o" name="occasion">{op}</select></div><div class="pl-date"><label for="pl-d">Preferred date</label>{ic("cal")}<input id="pl-d" name="date" type="date"><span class="pl-v" aria-hidden="true" hidden>Choose a date</span></div><div class="pl-num"><label for="pl-g">Guests</label>{ic("users")}<input id="pl-g" name="guests" type="number" inputmode="numeric" min="1" placeholder="Up to 620"><span class="pl-s" hidden><button type="button" data-n="-10" aria-label="10 fewer guests">&minus;</button><button type="button" data-n="10" aria-label="10 more guests">+</button></span></div><button class="btn">Start your enquiry{ic("arrow")}</button></form>'
 
 # ---------- shared parts ----------
 NAV=[('Charters','/charters/',[('Corporate events','/charters/corporate/'),('Personal events','/charters/personal/'),('Weddings','/charters/weddings/'),('Create your own event','/charters/create-your-own-event/'),('Thames boat hire','/charters/river-thames-boat-hire/')]),
@@ -111,11 +113,13 @@ def trail(p):
         if a in BY: out.append((BY[a]['h1'],a))
     return out
 def crumbs(p,h1): return '<nav class="crumbs" aria-label="Breadcrumb">'+'<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{E(n)}</a>' for n,u in trail(p))+'</nav>'
+import hashlib
+VER=lambda f: hashlib.md5(open(os.path.join(SITE,f),'rb').read().replace(b'\r\n',b'\n')).hexdigest()[:8]
 def page(path,title,desc,body,ld=(),cur='',cls='',canon=None):
     lds=list(ld)
     if path not in('/','/404','/review/') and path in BY: lds.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":LIVE+u} for i,(n,u) in enumerate(trail(path)+[(BY[path]['h1'],path)])]})
     s=''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False).replace('</','<\\/')+'</script>' for x in lds)
-    h=f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{LIVE}{canon or path}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/css/brand.css"><link rel="stylesheet" href="/css/site.css">{s}</head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>{head_html(cur or path)}<main id="main">{body}</main>{foot_html()}{JUMP}{"" if path in("/contact/","/review/") else MOB}<script src="/js/site.js" defer></script></body></html>'
+    h=f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{LIVE}{canon or path}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/css/brand.css?v={VER("css/brand.css")}"><link rel="stylesheet" href="/css/site.css?v={VER("css/site.css")}">{s}</head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>{head_html(cur or path)}<main id="main">{body}</main>{foot_html()}{JUMP}{"" if path in("/contact/","/review/") else MOB}<script src="/js/site.js?v={VER("js/site.js")}" defer></script></body></html>'
     # Links are written relative to the page, so the site opens from disk (double-click) as well as from a server.
     # 404.html is served at any depth, so it keeps root paths and loads its files itself when opened from disk.
     if path=='/404': h=h.replace('</body>','''<script>if(location.protocol==='file:'){['brand','site'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';document.head.append(l)});var s=document.createElement('script');s.src='js/site.js';document.body.append(s)}</script></body>''')

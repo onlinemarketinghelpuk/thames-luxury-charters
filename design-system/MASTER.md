@@ -28,7 +28,7 @@ Body text on white 13.2:1, on Tide pale 11.7:1, button text 7.1:1.
 ## Components
 | Component | Templates | Purpose |
 |---|---|---|
-| Enquiry starter | All except Contact (a button on Home's closing section) | Occasion, date and guests, carried into the contact form. Purple gradient panel with a brass edge, sunken fields and a raised button; tilts with the pointer, still while typing |
+| Enquiry starter | All except Contact (a button on Home's closing section) | Occasion, date and guests, carried into the contact form. One white bar: a purple title panel on Home, three cells split by hairlines with values in the display face, and a brass button. Depth comes from soft shadow only |
 | Guest finder | Home, Hub (Fleet) | Shows which boats suit a guest number and style of event |
 | River map | Home, Hub (Piers), Service (piers) | The real course of the Thames with 18 linked piers |
 | Capacity panel | Boat | Four capacities on one scale |

@@ -91,11 +91,15 @@
     lean.addEventListener('pointerleave',function(){set(0,0)});
   }
 
-  /* enquiry starter: tilts a little and its glow follows the pointer */
-  if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches)all('.planner').forEach(function(p){
-    var to=function(x,y,a,b){p.style.setProperty('--x',x);p.style.setProperty('--y',y);p.style.setProperty('--mx',a);p.style.setProperty('--my',b)};
-    p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;to((x-.5).toFixed(3),(y-.5).toFixed(3),(x*100).toFixed(1)+'%',(y*100).toFixed(1)+'%')});
-    p.addEventListener('pointerleave',function(){to(0,0,'88%','0%')});
+  /* enquiry starter: a date people can read, and buttons for the guest number */
+  all('.planner').forEach(function(p){
+    var d=$('[type=date]',p),v=$('.pl-v',p),n=$('[type=number]',p),st=$('.pl-s',p),
+      say=function(x,m){v.textContent=x.toLocaleDateString('en-GB',{day:'numeric',month:m,year:'numeric',timeZone:'UTC'})},
+      fit=function(){var x=d.valueAsDate;if(x){say(x,'long');if(v.clientWidth&&v.scrollWidth>v.clientWidth)say(x,'short')}},   /* short month where the cell is narrow */
+      show=function(){var x=d.valueAsDate;if(x)fit();else v.textContent='Choose a date';v.classList.toggle('set',!!x)};
+    d.addEventListener('blur',function(){setTimeout(fit)});addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+    v.hidden=st.hidden=false;show();d.addEventListener('input',show);d.addEventListener('change',show);addEventListener('pageshow',show);
+    st.addEventListener('click',function(e){var k=+e.target.dataset.n;if(!k)return;var c=+n.value;n.value=c?Math.min(620,Math.max(10,c+k)):50});
   });
 
   /* back-to-top arrow: appears once the banner has scrolled away, hides as soon as the banner is back */
