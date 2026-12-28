@@ -11,7 +11,10 @@ def build(g):
     assert len(OMH)==30 and OMH<={p['path'] for p in PG}
     # ---- redirects and headers
     red=[{"source":a,"destination":b,"statusCode":301} for a,b in sorted(D['redirects'].items())]
-    json.dump({"trailingSlash":True,"redirects":red,"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]},open(f'{SITE}/vercel.json','w'),indent=1)
+    cfg={"trailingSlash":True,"redirects":red,"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]}
+    json.dump(cfg,open(f'{SITE}/vercel.json','w'),indent=1)
+    # The same rules at the top of the repository, telling Vercel that the website is the site folder
+    json.dump({"$schema":"https://openapi.vercel.sh/vercel.json","framework":None,"outputDirectory":"site",**cfg},open(f'{SITE}/../vercel.json','w'),indent=1)
     # ---- 404
     page('/404','Page not found | Thames Luxury Charters','This page could not be found.','<section class="post-head"><div class="wrap"><h1>We could not find that page</h1><p style="margin-top:1.25rem;max-width:36rem">It may have moved or been retired. These are good places to start.</p><p style="margin-top:1.75rem;display:flex;gap:.75rem;flex-wrap:wrap;padding-bottom:3rem"><a class="btn" href="/fleet/">See the fleet</a><a class="btn" href="/charters/">See charters</a><a class="btn" href="/contact/">Contact us</a></p></div></section>',canon='/')
     # ---- plan rows

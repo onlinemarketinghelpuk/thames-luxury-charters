@@ -1,0 +1,264 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "framework": null,
+ "outputDirectory": "site",
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/about-tlc/black-friday-2024-terms/",
+   "destination": "/company/terms-and-conditions/",
+   "statusCode": 301
+  },
+  {
+   "source": "/about-tlc/careers/senior-events-sales-executive-2/",
+   "destination": "/about-tlc/careers/",
+   "statusCode": 301
+  },
+  {
+   "source": "/about-tlc/spring-and-summer-2025-promotion-terms/",
+   "destination": "/company/terms-and-conditions/",
+   "statusCode": 301
+  },
+  {
+   "source": "/bespoke-services/",
+   "destination": "/your-event/",
+   "statusCode": 301
+  },
+  {
+   "source": "/charters/corporate-boat-hire-river-thames-london/",
+   "destination": "/charters/corporate/",
+   "statusCode": 301
+  },
+  {
+   "source": "/charters/luxury-private-charters/",
+   "destination": "/charters/river-thames-boat-hire/",
+   "statusCode": 301
+  },
+  {
+   "source": "/events/the-great-gatsby-on-the-thames/",
+   "destination": "/charters/personal/parties/party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/are-you-ready-to-sail-into-summer/",
+   "destination": "/charters/corporate/company-events/summer-party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/august-2019-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/celebrate-st-georges-day-aboard-the-elizabethan-wednesday-23rd-april-2025/",
+   "destination": "/fleet/elizabethan/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/christmas-parties-on-the-thames-2025/",
+   "destination": "/news/ultimate-christmas-party-boat-guide-london/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/elizabethan-arrives-home-butlers-wharf-pier/",
+   "destination": "/fleet/elizabethan/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/enjoy-gift-tlc-christmas-countdown/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/exclusive-black-friday-offer-book-your-2025-event-with-unbeatable-savings/",
+   "destination": "/charters/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/first-reviews-christmas-party-season/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/five-reasons-2020-new-years-eve-cruise/",
+   "destination": "/charters/personal/seasonal/new-years-eve-party-boat-dinner/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/four-reasons-you-should-book-your-christmas-party-river-thames/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/how-we-minimise-impact-environment/",
+   "destination": "/about-tlc/sustainability-charity/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/make-christmas-2021-special-new-festive-brochure/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/new-2019-festive-brochure/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/new-2022-tlc-menus-have-arrived/",
+   "destination": "/your-event/food-menus-drinks/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/new-years-eve-2019-edwardian-tickets/",
+   "destination": "/charters/personal/seasonal/new-years-eve-party-boat-dinner/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/new-years-eve-2019-tickets-on-sale/",
+   "destination": "/charters/personal/seasonal/new-years-eve-party-boat-dinner/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/november-2019-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/october-2019-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/on-board-our-spectacular-spring-cruise/",
+   "destination": "/charters/personal/parties/party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/our-commitment-to-sustainability/",
+   "destination": "/about-tlc/sustainability-charity/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/our-new-entertainment-brochure-sample-food-menus/",
+   "destination": "/your-event/entertainment-styling-brochures/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/september-2019-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/spooky-night-dixie-queen-villains-voyage-on-the-thames/",
+   "destination": "/events/villains-voyage-halloween/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/spring-summer-2025-exclusive-promotion/",
+   "destination": "/charters/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/still-time-book-your-unforgettable-christmas-party-river-thames/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/stunning-new-floating-event-space-by-tower-bridge-launched/",
+   "destination": "/charters/corporate/meeting-venues/static-meeting-venues-tower-bridge/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/the-great-gatsby-on-the-thames-an-exclusive-london-event-like-no-other/",
+   "destination": "/charters/personal/parties/party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/theres-no-party-like-a-tlc-boat-party/",
+   "destination": "/charters/personal/parties/party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tickets-new-years-eve-2021-cruise-on-sale/",
+   "destination": "/charters/personal/seasonal/new-years-eve-party-boat-dinner/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tickets-on-sale-villains-voyage-halloween-party-2025-thames/",
+   "destination": "/events/villains-voyage-halloween/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tlc-spring-2022-events-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tlc-summer-2021-events-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tlc-summer-events-2019-reviews-testimonials/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tlc-welcomes-oxford-cambridge-2022-boat-race/",
+   "destination": "/charters/river-thames-boat-hire/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/tlcs-delectable-new-2025-menus-are-now-available/",
+   "destination": "/your-event/food-menus-drinks/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/undertake-remote-virtual-viewing-fleet/",
+   "destination": "/your-event/viewings-tastings/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/unique-christmas-party-venue-london/",
+   "destination": "/charters/corporate/company-events/christmas-events/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/why-now-is-the-perfect-time-to-book-your-2025-summer-party-on-the-thames/",
+   "destination": "/charters/corporate/company-events/summer-party-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/news/winter-2019-2020-events-reviews/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  },
+  {
+   "source": "/piers/battersea-power-station-pier/",
+   "destination": "/pier-information/battersea-power-station-pier/",
+   "statusCode": 301
+  },
+  {
+   "source": "/social/new-engagement/",
+   "destination": "/charters/weddings/wedding-reception-boat/",
+   "statusCode": 301
+  },
+  {
+   "source": "/why-tlc/",
+   "destination": "/about-tlc/",
+   "statusCode": 301
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}
