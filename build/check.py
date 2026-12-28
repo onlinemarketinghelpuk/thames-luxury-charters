@@ -34,3 +34,20 @@ for r,_,f in os.walk(S):
 print('html files',n,'| pages without exactly one filled h1',h1,'| broken internal links',dict(bad)); print('files not found from disk',dict(disk)); print('text missing',miss)
 print('duplicate titles',[t for t,c in titles.items() if c>1]); print('redirect chains',[a for a,b in R.items() if b in R],'| redirect to missing page',[b for b in R.values() if not os.path.exists(S+b+'index.html')]); print('distinct images',len(ext))
 json.dump(sorted(ext),open(f'{H}/images.json','w'))
+
+# ready for GitHub and Vercel: Vercel serves the site folder on Linux, where upper and lower case matter and only listed files exist
+import json as _j,os as _o,re as _r,urllib.parse as _u
+_root=_o.path.abspath(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..')); _site=_o.path.join(_root,'site'); _bad=[]
+_v=_j.load(open(_o.path.join(_root,'vercel.json'),encoding='utf8'))
+if _v.get('outputDirectory')!='site': _bad.append('vercel.json must say outputDirectory: site')
+_real={_o.path.relpath(_o.path.join(d,f),_site).replace(_o.sep,'/') for d,_,fs in _o.walk(_site) for f in fs}
+if 'index.html' not in _real: _bad.append('site/index.html is missing')
+for _f in sorted(x for x in _real if x.endswith('.html')):
+    _h=open(_o.path.join(_site,_f),encoding='utf8').read()
+    for _l in set(_r.findall(r'(?:href|src|action)="([^"#?]*)',_h)):
+        if not _l or _r.match(r'[a-z]+:|//',_l): continue
+        _t=_u.unquote(_l); _p=_o.path.normpath(_t.lstrip('/') if _t[0]=='/' else _o.path.join(_o.path.dirname(_f),_t)).replace(_o.sep,'/')
+        _p='index.html' if _p=='.' else _p if '.' in _p.rsplit('/',1)[-1] else _p+'/index.html'
+        if _p not in _real and 'data-old' not in _h[max(0,_h.find('"'+_l)-40):_h.find('"'+_l)]: _bad.append(f'{_f} -> {_l}')
+_red={r['source'] for r in _v['redirects']}; _bad=[b for b in _bad if '-> ' not in b or '/'+_o.path.normpath(_o.path.join(_o.path.dirname(b.split(' -> ')[0]),b.split(' -> ')[1])).replace(_o.sep,'/').lstrip('/')+'/' not in _red]
+print('ready for Vercel:','yes' if not _bad else 'NO',_bad[:8])
