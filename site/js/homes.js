@@ -84,10 +84,41 @@
   if(show){var pick=function(li){var u=new URL(li.dataset.pic,location.href).href;all('.quay3 li').forEach(function(l){l.classList.toggle('on',l===li)});if(show.dataset.u===u)return;show.dataset.u=u;var n=new Image();n.onload=function(){if(show.dataset.u!==u)return;var o=show.cloneNode();show.after(o);show.removeAttribute('srcset');show.src=u;setTimeout(function(){o.style.opacity=0;setTimeout(function(){o.remove()},calm?0:420)},20)};n.src=u};
     all('.quay3 li').forEach(function(l){l.addEventListener('pointerenter',function(){pick(l)});l.addEventListener('focusin',function(){pick(l)})})}
 
-  /* Home 4: the album slides sideways while the page scrolls. Small screens swipe it */
-  var alb=$('.album4');
-  if(alb&&!calm){var strip=$('ul',alb),slide=onFrame(function(){if(innerWidth<992){strip.style.transform='';return}var r=alb.getBoundingClientRect(),t=clamp(-r.top/(r.height-innerHeight),0,1);strip.style.transform='translateX('+(-t*Math.max(0,strip.scrollWidth-innerWidth)).toFixed(1)+'px)'});
-    all('li',strip).forEach(function(l){l.addEventListener('focusin',function(e){if(innerWidth<992||!e.target.matches(':focus-visible'))return;$('.hold4',alb).scrollLeft=0;var r=alb.getBoundingClientRect(),go=strip.scrollWidth-innerWidth;scrollTo({top:scrollY+r.top+clamp((l.offsetLeft-innerWidth*.25)/go,0,1)*(r.height-innerHeight),behavior:'instant'});slide()})})}
+  /* Home 4: the panorama. Nine views stand around the visitor and turn slowly. Drag or swipe to turn them */
+  var pan=$('.pano4');
+  if(pan&&real&&!calm){
+    var views=all('.lens4>.ph',pan),turn=0,push=0,held=null,far4=0,seen4=true,was=0,tick4=0,wide4=innerWidth,
+      set4=function(){views.forEach(function(v,i){var a=((i-4)*24+turn+108)%216;a=(a<0?a+216:a)-108;v.style.setProperty('--a',a.toFixed(3)+'deg');v.style.visibility=Math.abs(a)>66?'hidden':''})},
+      go4=function(t){tick4=0;var d=Math.min(50,t-(was||t))/1000;was=t;if(!held){turn+=(halted?0:-2.4*d)+push*d;push*=Math.pow(.04,d);if(Math.abs(push)<.05)push=0}set4();if(seen4&&!document.hidden&&(!halted||push||held))tick4=requestAnimationFrame(go4)},
+      wake4=function(){if(!tick4){was=0;tick4=requestAnimationFrame(go4)}};
+    pan.addEventListener('pointerdown',function(e){if(e.button)return;held={x:e.clientX,t:e.timeStamp};far4=0;push=0;wide4=innerWidth;wake4()});
+    addEventListener('pointermove',function(e){if(!held)return;var dx=e.clientX-held.x,dt=Math.max(8,e.timeStamp-held.t),k=innerWidth>992?72/wide4:42/wide4;far4+=Math.abs(dx);if(far4>6)pan.classList.add('held');turn+=dx*k;push=clamp(dx*k/dt*1000,-90,90);held={x:e.clientX,t:e.timeStamp}});
+    var drop4=function(){if(held){held=null;pan.classList.remove('held');wake4()}};addEventListener('pointerup',drop4);addEventListener('pointercancel',drop4);
+    pan.addEventListener('dragstart',function(e){e.preventDefault()});pan.addEventListener('click',function(e){if(far4>6){e.preventDefault();far4=0}},true);
+    films.push(wake4);document.addEventListener('visibilitychange',wake4);
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){seen4=e[e.length-1].isIntersecting;if(seen4)wake4()}).observe(pan);wake4();
+  }
+
+  /* Home 4: a landmark on the river opens its story below */
+  var see=$('.see4');
+  if(see){
+    var tales=all('li',see),marks=all('.run4 a'),now4=-1,strip4=$('.flow4'),
+      tale=function(n,move){n=(n+tales.length)%tales.length;if(n===now4)return;now4=n;tales.forEach(function(l,i){l.classList.toggle('on',i===n)});marks.forEach(function(m,i){if(i===n)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});if(move&&strip4.scrollWidth>strip4.clientWidth)strip4.scrollTo({left:marks[n].parentNode.offsetLeft-innerWidth/2,behavior:calm?'instant':'smooth'})};
+    see.classList.add('one');see.setAttribute('aria-live','polite');marks.forEach(function(m,i){m.addEventListener('click',function(e){e.preventDefault();tale(i,true)})});
+    all('.river4 .spin button').forEach(function(b){b.parentNode.hidden=false;b.addEventListener('click',function(){tale(now4+ +b.dataset.d,true)})});
+    tale(5);if(strip4.scrollWidth>strip4.clientWidth)strip4.scrollLeft=marks[5].parentNode.offsetLeft-innerWidth/2;
+  }
+
+  /* Home 4: the three boats take turns at the front of the stage */
+  var st4=$('.stage4 ul');
+  if(st4){
+    var crew=all('li',st4),bar4=document.createElement('div'),front=function(n){crew.forEach(function(l,i){l.dataset.s=(i-n+3)%3;bar4.children[i].setAttribute('aria-pressed',i===n)})};
+    bar4.className='pick4';crew.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.textContent=$('h3',l).textContent;b.addEventListener('click',function(){front(i)});bar4.append(b);$('.ph',l).addEventListener('click',function(){front(i)})});
+    st4.classList.add('turn');$('.stage4 h2').after(bar4);front(0);
+  }
+
+  /* rows of cards that slide sideways: the arrows move one card */
+  all('.sights').forEach(function(s){var r=$('.tales',s),p=$('.spin',s);if(!r||!p)return;p.hidden=false;all('button',p).forEach(function(b){b.addEventListener('click',function(){r.scrollBy({left:b.dataset.d*(r.children[1].offsetLeft-r.children[0].offsetLeft),behavior:calm?'instant':'smooth'})})})});
 
   /* Home 5: the sentence picks the film behind it and the boats that fit */
   var say=$('.say');

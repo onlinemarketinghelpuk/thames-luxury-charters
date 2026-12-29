@@ -1,6 +1,6 @@
 """One footer for each of Home 2 to Home 8. Text and links come from the normal footer (build.py), so they always match Home 1.
 Looks live in css/homes.css under "Footers"."""
-import re,math
+import re,math,tlc
 BOAT='<svg class="f-boat" viewBox="0 0 92 44" aria-hidden="true"><path fill="#fff3dc" d="M20 20h50v8H20zM26 12h36v7H26z"/><path fill="#c39a6d" d="M40 0h5v12h-5zM48 2h5v10h-5z"/><path fill="#2b1351" d="M24 22h4v4h-4zM32 22h4v4h-4zM40 22h4v4h-4zM48 22h4v4h-4zM56 22h4v4h-4zM30 14h4v3h-4zM38 14h4v3h-4zM46 14h4v3h-4zM54 14h4v3h-4z"/><path fill="#a63a55" d="M4 28h84l-9 12H13z"/></svg>'
 def build(n,h):
     a=h.index('<footer class="foot">'); b=h.index('</footer>',a)+9; f=h[a:b]
@@ -16,10 +16,10 @@ def build(n,h):
         x=f'<div class="wrap">{brand}<div class="f-line"><svg class="f-river" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="{d}"/></svg>{BOAT}{cols(5)}</div>{base}</div>'
     # 3 to 8 keep the classic footer: logo, contact, link columns, closing line. Colours and shapes come from each page's own header and sections
     elif n==3: x=f'<div class="wrap"><div class="f-top">{brand}{talk}</div>{cols(4)}{base}</div>'
-    elif n==4: x=f'<div class="wrap">{brand}{cols(5)}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
+    elif n==4: x=f'<div class="wrap f-five">{col(G[0])}{col(G[1])}<div class="f-mid"><div>{tlc.compass()}<a class="btn" href="#enquire">Enquire</a></div>{brand}{talk}</div>{col(G[2])}{col(G[3])}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
     elif n==5: x=f'<div class="wrap"><div class="f-grid"><div>{brand}</div>{cols(4)}</div>{talk}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
     elif n==6: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     elif n==7: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     else: x=f'<div class="wrap"><div class="f-grid">{cols(4)}<div>{brand}{talk}</div></div>{base}</div>'
-    links=lambda s: sorted(re.findall(r'href="([^"]*)"',s)); assert links(x)==links(f),n
+    links=lambda s: sorted(re.findall(r'href="([^"]*)"',s)); assert [l for l in links(x) if l!='#enquire']==links(f),n
     return h[:a]+f'<footer class="foot f{n}">{x}</footer>'+h[b:]

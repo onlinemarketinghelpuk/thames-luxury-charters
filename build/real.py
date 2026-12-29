@@ -19,6 +19,7 @@ def build(z):
         return h.replace('<section class="cta"',f'<section class="cta {cls}"')
     news=lambda c='': f'<section class="band {c}"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>'
 
+    TL=z['TL']   # TLC's compass, landmarks and planning links (build/tlc.py)
     # ---------- Home 2: the real river. An aerial photograph, then the real map of London in 3D, flown from pier to pier ----------
     m=json.load(open(f'{HERE}/map/tiles.json')); way=json.load(open(f'{HERE}/map/route.json')); assert {s for s,*_ in PIERS}==set(AT)
     tiles=''.join(f'<i data-t="{t}" style="left:calc({int(t.split("-")[0])*1024}*var(--u));top:calc({int(t.split("-")[1])*1024}*var(--u))"></i>' for t in m['tiles'])
@@ -29,11 +30,12 @@ def build(z):
     row=lambda i,b: (lambda n,s,k,u: f'<li>{sail(u,k)}<div class="t"><h3><a href="/fleet/{k}/">{n}</a></h3><p class="n2"><b>{s["Max Capacity"]}</b> guests</p><p>{cap(s)}</p><a class="btn line" href="/fleet/{k}/">See the {n}</a></div></li>')(*b)
     b2=f'''<section class="air2"><div class="view2" data-shots="{json.dumps(RIVER,separators=(",",":"))}"><div class="cover2">{im(UP+"bannerimages/thames-luxury-charters-tower-bridge-london.jpg","Tower Bridge and the Thames from the air, looking east to Canary Wharf",False)}</div>{river2}</div><div class="wrap"><h1>{H1}</h1><div class="under2"><p>{SUB}</p><div class="acts">{START}{WATCH()}</div></div></div></section>
 <section class="route2" style="--w:{m["w"]};--hh:{m["h"]}" data-way="{json.dumps(way,separators=(",",":"))}"><div class="hold2"><div class="lens2"><div class="land2"><img class="base2" src="../img/thames/base.webp" alt="Map of the real Thames from Putney to the Thames Barrier, with London&#x27;s streets and buildings" loading="lazy" width="2400" height="{round(2400*m["h"]/m["w"])}">{tiles}<b class="edge"></b><b class="edge"></b><ul class="pins2">{pins}</ul></div></div><div class="haze2" aria-hidden="true"></div><div class="wrap head2"><h2>Choose where you board</h2><p>{PIERT}</p></div>{chips.replace('class="chips"','class="chips chips2 wrap"')}<p class="credit2">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p></div></section>
+{TL["sights"]("sights2")}
 <section class="tale2"><div class="wrap"><div class="ph">{im(HEAD,"The Elizabethan passing Tower Bridge")}</div><div><h2>{IH}</h2><div class="prose">{IT}</div></div></div></section>
 <section class="fleet2"><div class="wrap"><div class="band-head row"><h2>{FL}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div><ul>{"".join(row(i,b) for i,b in enumerate(boats))}</ul><p class="after">{TOUR}</p></div></section>
 <section class="bank2"><svg class="bend2" viewBox="-10 10 1230 425" preserveAspectRatio="none" aria-hidden="true"><path d="{z["RP"]}"/></svg><div class="wrap"><h2>What are you planning?</h2><ul>{"".join(occ(k) for k in FOUR)}</ul></div></section>
 <section class="band say2b"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div><div class="voices n3">{quote(QS[0],"big")}{quote(QS[1])}{quote(QS[2])}</div></div></section>
-{news("pale")}{last(S("52/thames-luxury-charters-ps-elizabethan-paddle-steamer-london-westminster-houses-parliament.jpg"),"end2")}'''
+{TL["plan"]("help2")}{news("pale")}{last(S("52/thames-luxury-charters-ps-elizabethan-paddle-steamer-london-westminster-houses-parliament.jpg"),"end2")}'''
 
     # ---------- Home 3: three boats, three films ----------
     INSIDE={'dixie-queen':[(S('8/thames-luxury-charters-dixie-queen-paddle-steamer-lower-deck2.jpg'),'The Dixie Queen’s lower deck laid for guests'),(G('88/dixie-queen-live-band-dance-floor.jpg'),'A live band on the Dixie Queen’s dance floor'),(G('88/dixie-queen-formal-dining-layout.jpg'),'Round tables set for dinner on the Dixie Queen'),(G('88/dixie-queen-flower-wall-entrance.jpg'),'Flowers around the Dixie Queen’s staircase')],
@@ -47,27 +49,36 @@ def build(z):
 <section class="facts3"><div class="wrap"><div><h2>Compare the fleet</h2><p class="after">{TOUR}</p></div>{compare()}</div></section>
 <section class="lanes3"><div class="wrap"><h2>What are you planning?</h2><ul>{"".join(occ(k) for k in FOUR)}</ul></div></section>
 <section class="quay3"><div class="wrap"><div><h2>Choose where you board</h2><p>{PIERT}</p><ul>{"".join(f'<li data-pic="{E(pier(s))}"><a href="/pier-information/{s}/">{E(l)}</a></li>' for s,l,*_ in PIERS)}</ul></div><div class="ph show3">{im(pier("butlers-wharf-pier"))}</div></div></section>
+{TL["sights"]("sights3")}{TL["plan"]("help3")}
 <section class="band say3b"><div class="wrap"><h2>What our guests say</h2><div class="cols3">{"".join(quote(q) for q in QS)}</div></div></section>
 {news()}{last(S("33/thames-luxury-charters-dixie-queen-tower-bridge-night.jpg"),"end3")}'''
 
     # ---------- Home 4: the photo album ----------
-    COLS=[[(G('88/thames-luxury-charters-wedding-reception-boats-couple-kiss.jpg'),),(S('43/thames-luxury-charters-mv-edwardian-boat-upper-open-deck-tower-bridge.jpg'),),('film','wed',1.7,G('88/wedding-cake-champagne.jpg')),(G('142/thames-luxury-charters-foodbydish-canapes.jpg'),)],
-      [(HEAD,),('film','dq',10.4,G('144/thames-luxury-charters-dixie-queen-paddle-steamer.jpg')),(G('88/thames-luxury-charters-wedding-reception-boats-band.jpg'),),(S('58/thames-luxury-charters-group-drink-cheers.jpg'),)],
-      [(S('41/thames-luxury-charters-birthday-party-boats-balloons.jpg'),),(G('88/dixie-queen-live-band-dance-floor.jpg'),),(BRIDGE,),(G('142/thames-luxury-charters-cocktail.jpg'),)]]
-    def cell(c): return f'<div class="ph clip">{im(c[3],"",False)}{vid(c[1],c[2])}</div>' if c[0]=='film' else f'<div class="ph">{im(c[0],"",False)}</div>'
-    still=lambda c: f'<div class="ph">{im(c[3] if c[0]=="film" else c[0],"",False)}</div>'
-    wall=''.join(f'<div class="col4"><div class="run4">{"".join(map(cell,c))}{"".join(map(still,c))}</div></div>' for c in COLS)
-    ALB={'Corporate Events':G('223/thames-luxury-charters-erasmus-tower-bridge-staff-party.jpg'),'3D Tours':S('10/elizabethan-upper-deck-2020-01.jpg')}
-    NEAR=[G('216/thames-luxury-charters-wine-dinner.jpg'),S('58/thames-luxury-charters-erasmus-party-boat-london-upper-deck-service.jpg'),G('88/elizabethan-wedding-dining-layout.jpg')]
-    n0,*n1=NEWS; paper=lambda n,c='': f'<li{c}><div class="ph"><img src="{E(n["img"])}" alt="" loading="lazy"></div><div><time>{n["date"]}</time><h3><a href="{E(n["href"])}">{E(n["title"])}</a></h3></div></li>'
-    b4=f'''<section class="wall4"><div class="wrap"><div class="say4"><h1>{H1}</h1><p>{SUB}</p><div class="acts">{START}{WATCH("line")}</div></div></div><div class="lean4"><div class="cols4">{wall}</div></div></section>
-<section class="album4"><div class="hold4"><h2>What are you planning?</h2><ul>{"".join(occ(k,pic=ALB.get(k)) for k in SIX)}</ul></div></section>
-<section class="page4"><div class="wrap"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pair4">{clip(DINING,"el",6.1)}<div class="ph">{im(S("43/thames-luxury-charters-mv-edwardian-boat-upper-open-deck-tower-bridge.jpg"))}</div></div></div></section>
-<section class="prints4"><div class="wrap"><div class="band-head row"><h2>{FL}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div><ul>{"".join(f'<li>{sail(u,k)}<h3><a href="/fleet/{k}/">{n}</a></h3><p>{cap(s)}</p></li>' for n,s,k,u in boats)}</ul><p class="after">{TOUR}</p></div></section>
-<section class="notes4"><div class="wrap"><h2>What our guests say</h2><ul>{"".join(f'<li><div class="ph">{im(p)}</div>{quote(q,"big" if i==0 else "")}</li>' for i,(q,p) in enumerate(zip(QS,NEAR)))}</ul></div></section>
-<section class="sheet4"><div class="wrap"><div class="top4"><h2>Choose where you board</h2><p>{PIERT}</p></div><ul>{"".join(f'<li><a href="/pier-information/{s}/"><span class="ph">{im(pier(s))}</span>{E(l)}</a></li>' for s,l,*_ in PIERS)}</ul></div></section>
-<section class="post4b"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div><ul>{paper(n0," class=lead")}{"".join(paper(n) for n in n1)}</ul></div></section>
-{last(BRIDGE,"end4")}'''
+    # the panorama: nine views, the middle one straight ahead. Two are films
+    VIEWS=[(G('88/dixie-queen-flower-wall-entrance.jpg'),),(G('142/thames-luxury-charters-foodbydish-canapes.jpg'),),('film','wed',1.7,G('88/thames-luxury-charters-wedding-reception-boats-couple-kiss.jpg')),(S('43/thames-luxury-charters-mv-edwardian-boat-upper-open-deck-tower-bridge.jpg'),),(HEAD,),(S('43/thames-luxury-charters-champagne.jpg'),),('film','dq',10.95,G('144/thames-luxury-charters-dixie-queen-paddle-steamer.jpg')),(G('88/dixie-queen-live-band-dance-floor.jpg'),),(G('88/thames-luxury-charters-wedding-reception-boats-band.jpg'),)]
+    view=lambda i,c: f'<div class="ph{" clip" if c[0]=="film" else ""}" style="--i:{i-4}">{im(c[-1],"",False)}{vid(c[1],c[2]) if c[0]=="film" else ""}</div>'
+    # the river from TLC's own banner, with ten landmarks at even steps along it
+    PT=[(-120,232),(-20,226),(110,214),(230,226),(330,190),(400,122),(500,92),(610,116),(705,160),(800,132),(872,92),(940,120),(952,196),(1016,240),(1086,196),(1098,122),(1180,76),(1300,72),(1390,112),(1470,150),(1580,150)]
+    RD=f'M{PT[1][0]} {PT[1][1]}'+''.join('C'+' '.join(f'{v:.0f}' for v in (b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,*c)) for a,b,c,d in zip(PT,PT[1:],PT[2:],PT[3:]))
+    LMK=[(110,214),(290,209),(400,122),(500,92),(655,139),(800,132),(945,155),(1048,226),(1180,76),(1340,86)]; 
+    marks=''.join(f'<li style="--x:{x/14.4:.2f}%;--y:{y/3:.2f}%"><a href="#see-{i+1}">{TL["icon"](i)}<span>{E(TL["name"](l))}</span></a></li>' for i,((x,y),l) in enumerate(zip(LMK,TL['LAND'])))
+    arrows=lambda a,b: f'<div class="spin" hidden><button type="button" data-d="-1" aria-label="{a}">{ic("arrow")}</button><button type="button" data-d="1" aria-label="{b}">{ic("arrow")}</button></div>'
+    TONE={'Corporate Events':'indigo','Weddings':'rose','Personal Events':'bronze','Fleet':'claret','3D Tours':'night','Summer Party Venues':'tide'}; assert set(TONE)==set(SIX)
+    ALB={'Corporate Events':G('223/thames-luxury-charters-erasmus-tower-bridge-staff-party.jpg'),'3D Tours':S('10/elizabethan-upper-deck-2020-01.jpg'),'Fleet':G('142/elizabethan-new-upper-deck.jpg')}
+    IH4=IH.replace('enquiry','<em>enquiry</em>').replace('event','<em>event</em>'); assert IH4.count('<em>')==2
+    paper=lambda n: f'<li><div class="ph"><img src="{E(n["img"])}" alt="" loading="lazy"></div><time>{n["date"]}</time><h3><a href="{E(n["href"])}">{E(n["title"])}</a></h3></li>'
+    end4=last(DUSK:='../img/photo/thames-dusk-1600.webp',"end4").replace(f'<img src="{DUSK}"',f'<img src="{DUSK}" srcset="../img/photo/thames-dusk-640.webp 640w,{DUSK} 1600w" sizes="100vw"'); assert 'srcset="../img/photo/thames-dusk' in end4
+    end4=end4.replace('<div class="wrap"><h2>',f'<div class="wrap">{TL["compass"]()}<h2>',1)
+    b4=f"""<section class="hero4"><div class="wrap say4"><h1><span>{H1}</span><svg viewBox="0 0 1200 196" aria-hidden="true"><path id="arch" d="M20 190A2300 2300 0 0 1 1180 190"/><text><textPath href="#arch" startOffset="50%" text-anchor="middle">{H1}</textPath></text></svg></h1><p>{SUB}</p>{START}</div>
+<div class="pano4"><div class="lens4" aria-hidden="true">{"".join(view(i,c) for i,c in enumerate(VIEWS))}</div><a class="film4" href="https://www.youtube.com/watch?v=yeXNCdnaxhA">{TL["compass"]()}<span>{ic("play")}Watch the film</span></a></div></section>
+<section class="river4"><div class="flow4"><div class="run4"><svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="bank" d="{RD}V310H-20Z"/><path class="water" d="{RD}"/><path class="deep" d="{RD}"/><path class="shine" d="{RD}" transform="translate(0 -7)"/><path class="shine" d="{RD}" transform="translate(0 8)"/></svg><ul>{marks}</ul></div></div><div class="wrap"><div class="top4"><h2>{TL["SEEH"]}</h2>{arrows("Upstream","Downstream")}</div><ul class="see4">{TL["SEE"]}</ul><div class="piers4"><h3>Choose where you board</h3><p>{PIERT}</p>{chips}</div></div></section>
+<section class="page4"><div class="wrap">{clip(DINING,"el",6.1)}<div class="mid4"><h2>{IH4}</h2><svg class="bend4" viewBox="0 40 1440 220" aria-hidden="true"><path d="{RD}"/></svg><div class="prose">{IT}</div></div><div class="ph">{im(S("43/thames-luxury-charters-mv-edwardian-boat-upper-open-deck-tower-bridge.jpg"))}</div></div></section>
+<section class="six4"><div class="wrap"><h2>What are you planning?</h2><ul>{"".join(occ(k,f" class={TONE[k]}",ALB.get(k)) for k in SIX)}</ul></div></section>
+<section class="stage4"><div class="wrap"><h2>{FL}</h2><ul>{"".join(f'<li>{sail(u,k)}<div class="cap4"><h3><a href="/fleet/{k}/">{n}</a></h3><p>{cap(s)}</p></div></li>' for n,s,k,u in boats)}</ul><p class="after">{TOUR} <a href="/fleet/">Compare the fleet</a></p></div></section>
+{TL["plan"]("help4")}
+<section class="words4"><div class="wrap"><div class="ph">{im(G("88/thames-luxury-charters-wedding-reception-boats-band.jpg"))}</div><div><h2>What our guests say</h2>{quote(QS[0],"big")}<div class="two4">{quote(QS[1])}{quote(QS[2])}</div></div></div></section>
+<section class="post4"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div><ul>{"".join(map(paper,NEWS))}</ul></div></section>
+{end4}"""
 
     # ---------- Home 5: one sentence starts the enquiry, and the film behind it follows the occasion ----------
     SAY=[('Corporate event','a corporate event',PIC['Corporate Events'],'dq',2.6),('Wedding','a wedding',G('88/wedding-cake-champagne.jpg'),'wed',9.2),('Party or milestone','a party or milestone',G('88/dixie-queen-live-band-dance-floor.jpg'),'fleet',10.4),('Christmas party','a Christmas party',S(f'42/{R}TLC-NYE-25-5-of-573.jpg'),'',0),('Summer party','a summer party',PIC['Summer Party Venues'],'ed',0),("New Year's Eve","New Year's Eve",S('59/thames-luxury-charters-london-eye-fireworks-slide.jpg'),'',0),('Filming or PR','filming or PR',S('40/thames-luxury-charters-river-thames-filming-camera-crew.jpg'),'',0),('Something else','something else',HEAD,'fleet',14.2)]
@@ -83,9 +94,9 @@ def build(z):
 <section class="film5 clip">{im(G("142/thames-luxury-charters-barman-cocktail.jpg"))}{vid("dq",2.6)}<div class="wrap"><div class="sheet5"><h2>{IH}</h2><div class="prose">{IT}</div></div></div></section>
 <section class="band say5b"><div class="wrap"><h2>What our guests say</h2>{"".join(quote(q,"big" if i==0 else "") for i,q in enumerate(QS))}</div></section>
 <section class="board5"><div class="wrap"><div class="flap-head"><h2>Choose where you board</h2><p>{PIERT}</p></div><ul>{"".join(f'<li><a href="/pier-information/{s}/"><span class="ph">{im(pier(s))}</span>{E(l)}</a></li>' for s,l,*_ in PIERS)}</ul></div></section>
-{news()}{last(S(f"42/{R}TLC-NYE-25-511-of-574.jpg"),"end5",False)}'''
+{TL["sights"]("sights5")}{TL["plan"]("help5")}{news()}{last(S(f"42/{R}TLC-NYE-25-511-of-574.jpg"),"end5",False)}'''
     # how wide each section shows its photographs, so that phones and small tiles take the small copy
-    WIDE={'air2':'178vh','route2':'23rem','tale2':'(min-width:62rem) 50vw,95vw','fleet2':'(min-width:62rem) 60vw,95vw','tri3':'(min-width:62rem) 60vw,95vw','aboard3':'(min-width:62rem) 45vw,95vw','quay3':'(min-width:62rem) 50vw,95vw','lanes3':'(min-width:48rem) 48vw,95vw','page4':'(min-width:62rem) 50vw,95vw','album4':'(min-width:62rem) 45vw,80vw','notes4':'(min-width:62rem) 48vw,95vw','post4b':'(min-width:62rem) 50vw,95vw','sheet4':'15rem','board5':'7rem','fits5':'6rem','ask5':'178vh','film5':'100vw','bento5':'(min-width:62rem) 48vw,95vw','scale5':'(min-width:62rem) 45vw,95vw','cta':'100vw','wall4':'(min-width:62rem) 24vw,40vw'}
+    WIDE={'air2':'178vh','route2':'23rem','tale2':'(min-width:62rem) 50vw,95vw','fleet2':'(min-width:62rem) 60vw,95vw','tri3':'(min-width:62rem) 60vw,95vw','aboard3':'(min-width:62rem) 45vw,95vw','quay3':'(min-width:62rem) 50vw,95vw','lanes3':'(min-width:48rem) 48vw,95vw','hero4':'(min-width:62rem) 30vw,60vw','page4':'(min-width:62rem) 26vw,95vw','six4':'(min-width:62rem) 30vw,48vw','stage4':'(min-width:62rem) 50vw,95vw','words4':'(min-width:62rem) 36vw,95vw','post4':'(min-width:62rem) 31vw,95vw','board5':'7rem','fits5':'6rem','ask5':'178vh','film5':'100vw','bento5':'(min-width:62rem) 48vw,95vw','scale5':'(min-width:62rem) 45vw,95vw','cta':'100vw'}
     def light(b):
         out=[]
         for part in re.split(r'(?=<section )',b):

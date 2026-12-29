@@ -1,10 +1,10 @@
 """Home page designs 2 to 8, and the page that shows all eight. Home 1 is the normal home page and is not touched here.
-Every design carries the same text, links and enquiry fields as Home 1. Layout lives in css/homes.css, behaviour in js/homes.js."""
-import os,re,json,math,shutil,footers,real
+Every design carries the text, links and enquiry fields of Home 1, plus the landmarks and planning links from tlc.py. Layout lives in css/homes.css, behaviour in js/homes.js."""
+import os,re,json,math,shutil,footers,real,tlc
 NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Bridge leaves, with the enquiry bar just below it.','A classic start that shows a little of everything.'),
 (2,'London from the air','/home-2/','The boats on film, from an afternoon on the river to the lights of the evening. Below, a map of the real city flies along the Thames from Putney to The O2 and raises a photo of every pier where it stands. The boats, events and reviews follow in quiet rows.','Showing where TLC sails and where guests can board.'),
 (3,'Three boats','/home-3/','The Dixie Queen, the Elizabethan and the Edwardian side by side on film. Set the number of guests and the boats that fit stay in colour. Each boat then opens to photos of its own rooms and decks.','Visitors who first ask which boat fits their numbers.'),
-(4,'Photo album','/home-4/','A bright wall of TLC photos and films drifts past the headline. The events open as a wide album that slides sideways, the fleet hangs as framed prints on TLC indigo, and the piers form a contact sheet.','A warm, light look led by photography.'),
+(4,'Panorama','/home-4/','The current TLC website, grown up. The arched headline and the compass open over a curved panorama of photos and films that visitors can turn by hand. The blue river runs below it with ten landmarks and their stories, the events keep their own colours, and the three boats take turns on stage.','Staying close to the website that guests already know.'),
 (5,'One sentence','/home-5/','Visitors finish one sentence: the occasion, the guests and the date. The film behind it changes to suit, and the boats that fit are named at once. Six photos then show how a booking runs.','Getting enquiries quickly, especially from adverts.'),
 (6,'Porthole','/home-6/','The film plays inside a brass porthole that opens to fill the screen. Then an evening on board: the boats sail out of the porthole at sunset, the piers turn on a brass dial, and London goes by outside the cabin windows.','Evening events, and the strongest first impression.'),
 (7,'Waterline','/home-7/','The classic order of Home 1, seen from the surface of the river: sky and city above, the hull and the deep below. The headline changes colour where the water crosses it, and each boat floats in its own block of river.','A fresh, daylight look that keeps a familiar layout.'),
@@ -30,9 +30,10 @@ def build(g):
     T3=f['3D Tours']; TOUR=f'{ic("tour")}{E(T3["text"])} with our <a href="{T3["href"]}">{E(T3["title"])}</a>.'
     NEWS=[pc(z) for z in POSTS[:3]]; ALLNEWS='<a class="btn line" href="/news/">All news</a>'; PIERT='We sail from Putney to the Thames Barrier. Pick a pier for directions, landmarks and the boats that can call there.'
     MAP=lambda: river(title='Choose where you board',text=PIERT,draw=True)
-    closing=lambda bar=True: cta(dict(path='/home-design/' if bar else '/')).replace('<section class="cta">','<section class="cta" id="enquire">')
+    closing=lambda bar=True: cta(dict(path='/home-design/' if bar else '/')).replace('<section class="cta">','<section class="cta" id="enquire">').replace("<h2>It's wonderful on water</h2>",'<h2><a href="/about-tlc/">Find out why it’s wonderful on water</a></h2>')
     chips='<ul class="chips">'+''.join(f'<li><a href="/pier-information/{s}/">{E(l)}</a></li>' for s,l,*_ in PIERS)+'</ul>'
 
+    TL=tlc.build({**g,**locals()}); plan,sights,compass=TL['plan'],TL['sights'],TL['compass']   # landmarks, event planning, compass
     # ---------- Homes 2 to 5: TLC's own films and photographs (build/real.py) ----------
     op=''.join(f'<option value="{i}">{E(l).replace("Max Capacity","Maximum capacity")}</option>' for i,l in enumerate(SPEC[0][1]))
     b2,b3,b4,b5=real.build({**g,**locals()})
@@ -55,7 +56,9 @@ def build(g):
 <section class="turner"><div class="wrap band-head row"><h2>What are you planning?</h2><div class="spin" hidden><button type="button" data-d="-1" aria-label="Previous occasion">{ic("arrow")}</button><button type="button" data-d="1" aria-label="Next occasion">{ic("arrow")}</button></div></div><div class="stage"><ul class="wheel">'''+''.join(f'<li style="--i:{i}">{im(PIC[k])}<div><h3><a href="{f[k]["href"]}">{E(k)}</a></h3><p>{E(f[k]["text"])}</p></div></li>' for i,k in enumerate(SIX))+f'''</ul></div></section>
 {FLEET6}
 {DIAL6}
+{sights("sights6")}
 <section class="guests6"><div class="wrap"><h2>What our guests say</h2>{hatch(DINING,QS[0],"big")}{hatch(SUNSET,QS[1])}{hatch(S("10/elizabethan-upper-deck-2020-02.jpg"),QS[2])}</div></section>
+{plan("help6")}
 <section class="log6"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div><ul>{LOG6}</ul></div></section>
 {CABIN6}'''
 
@@ -76,7 +79,7 @@ def build(g):
     CHART=RIV.replace('class="river"','class="river chart"').replace(svg,f'<div class="deep">{cuts}{svg.replace(route,"")}</div>')
     b7=f'''<section class="dive" data-scene7="dive"><div class="g3" data-3d></div><div class="flat">{im(HEAD,"The Elizabethan passing Tower Bridge",False)}</div><div class="wrap"><h1 data-t="{E(ONE)}&#10;{E(TWO)}"><span class="over">{E(ONE)} <br>{E(TWO)}</span></h1><div class="below"><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></section>
 {BAR}<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="rafts"><div class="raft">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div><div class="raft">{im(PIC["Personal Events"])}</div><div class="raft">{im(PIC["Weddings"])}</div></div></div></section>
-{tiles("tide")}{fl("","blocks")}{CHART}
+{tiles("tide")}{plan("help7")}{fl("","blocks")}{CHART}{sights("sights7")}
 <section class="band pale sea7" data-scene7="sea"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div><div class="g3" data-3d></div></section>
 {news("surface")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta above7" id="enquire" data-scene7="above"><div class="g3" data-3d></div>')}'''
     # Home 8: one river runs down the page behind every section. Its course is worked out from where these blocks stand (build/3d/src/home8.js)
@@ -87,8 +90,10 @@ def build(g):
 <section class="shore8"><div class="wrap"><div class="band-head"><h2>What are you planning?</h2></div><ul class="r1">{shot(FOUR[0])}{shot(FOUR[1])}</ul><ul class="r2">{shot(FOUR[2])}{shot(FOUR[3])}</ul></div></section>
 <section class="quay8"><div class="wrap"><div class="band-head row"><h2>{E(FL)}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div>{fleet3("moor").replace(" data-3d","")}<p class="after">{TOUR}</p></div></section>
 <section class="pier8"><div class="wrap"><div class="col"><h2>Choose where you board</h2><p>{PIERT}</p></div><ul class="berths">{berths}</ul></div></section>
+{sights("sights8")}
 <section class="say8"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div></section>
 <section class="news8"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>
+{plan("help8")}
 {closing(False).replace('<section class="cta" id="enquire">','<section class="cta sea8" id="enquire">')}'''
 
     ver=g['VER']
@@ -108,5 +113,5 @@ def build(g):
         s=f'{HERE}/shots/home-{i}.jpg'
         if os.path.exists(s): shutil.copy(s,f'{SITE}/img/home-{i}.jpg')
     li=''.join(f'<li><div class="ph"><img src="/img/home-{i}.jpg" alt="First screen of Home {i}" width="960" height="573"{"" if i<3 else " loading=lazy"}></div><h2><a href="{u}">Home {i}: {t}</a></h2><p>{d}</p><p class="best"><strong>Best for:</strong> {w[0].lower()+w[1:]}</p></li>' for i,t,u,d,w in NAMES)
-    page('/homes/','Eight home page designs | Thames Luxury Charters','Eight home page designs to compare.',f'<section class="post-head"><div class="wrap"><h1>Eight home page designs</h1><p class="intro">Each one holds the same text, photos, links and enquiry fields, so you can judge the layout alone. Colours and type are the current placeholders and will follow the approved brand. Parts can be combined.</p></div></section><section class="picker"><div class="wrap"><ul>{li}</ul></div></section>',cls='hd homes'); finish('/homes/',0)
+    page('/homes/','Eight home page designs | Thames Luxury Charters','Eight home page designs to compare.',f'<section class="post-head"><div class="wrap"><h1>Eight home page designs</h1><p class="intro">They share the same core text, links and enquiry fields, so you can judge the layout. Homes 2 to 8 also tell the stories of ten landmarks on the river and link to help with planning an event. Colours and type are the current placeholders and will follow the approved brand. Parts can be combined.</p></div></section><section class="picker"><div class="wrap"><ul>{li}</ul></div></section>',cls='hd homes'); finish('/homes/',0)
     print('home designs: 7 pages and the overview')
