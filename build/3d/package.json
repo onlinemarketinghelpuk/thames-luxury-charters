@@ -1,0 +1,11 @@
+{
+ "private": true,
+ "description": "3D scenes for home page designs 2 to 5. npm install, then npm run build writes site/js/scene*.js",
+ "scripts": {
+  "build": "node make.mjs"
+ },
+ "devDependencies": {
+  "esbuild": "^0.28.2",
+  "three": "^0.188.0"
+ }
+}

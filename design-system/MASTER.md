@@ -47,3 +47,18 @@ Body text on white 13.2:1, on Tide pale 11.7:1, button text 7.1:1.
 - One brass button per group. Second actions use the outline button.
 - Motion: banners move, the river draws once on load, photos ease on hover. All of it stops with reduced motion. Legal pages stay still.
 - Colour never carries meaning alone: the guest finder also says "Holds up to 90 guests".
+
+## Home page designs 2 to 5
+Each has one 3D idea that runs through every section. Same text, links and enquiry fields as Home 1.
+
+| Design | Idea | Main colours |
+|---|---|---|
+| Home 2, River voyage | One journey through a 3D London, day to night | Sky, sunset, night |
+| Home 3, Model fleet | The boats as models: slider, lifting decks, line drawings, river table | Tide blue, oak, night |
+| Home 4, Pop-up book | Paper that pops up, folds, turns and tears | White, claret, tide |
+| Home 5, Your guests | One small figure for every guest typed; crowds form 620, 235 and 90 | Blush, claret, apricot |
+
+- Boats are modelled from TLC's own photographs and keep their real relative sizes.
+- Words are always real page text, never part of a picture.
+- Every moving scene stops with the pause button. Reduced motion shows still scenes.
+- Scenes lower their resolution by themselves when a computer is slow.

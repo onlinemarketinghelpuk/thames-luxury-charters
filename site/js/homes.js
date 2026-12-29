@@ -23,30 +23,8 @@
     if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(v.parentNode);else sync();
   });
 
-  /* Home 2: draw the river through its stops and move the boat along it */
-  var j=$('.journey');
-  if(j){
-    var svg=$('.flow',j),bed=$('.bed',j),run=$('.run',j),boat=$('.sail',j),len=0,h=0;
-    var draw=function(){
-      var r=j.getBoundingClientRect(),w=r.width,slim=innerWidth<=832;h=r.height;svg.setAttribute('viewBox','0 0 '+w+' '+h);
-      var pts=all('.pin',j).map(function(p){var q=p.getBoundingClientRect();return [q.left+q.width/2-r.left,q.top+q.height/2-r.top]}).sort(function(a,b){return a[1]-b[1]}),x0=pts[0][0],out=[[x0,0]],s=1;
-      pts.forEach(function(p){var a=out[out.length-1],gap=p[1]-a[1],n=Math.max(1,Math.round(gap/(slim?420:560)));
-        for(var i=1;i<=n;i++){out.push([p[0]+s*(slim?5:Math.min(46,w*.025)),a[1]+gap*(i-.5)/n]);s=-s}
-        out.push(p)});
-      var d='M'+out[0];for(var i=1;i<out.length;i++){var a=out[i-1],b=out[i],m=(a[1]+b[1])/2;d+='C'+[a[0],m,b[0],m,b[0],b[1]]}
-      bed.setAttribute('d',d);run.setAttribute('d',d);len=run.getTotalLength();run.style.strokeDasharray=len;h=out[out.length-1][1];move();
-    };
-    var move=function(){
-      if(!len)return;
-      var y=calm?h:clamp(innerHeight*.55-j.getBoundingClientRect().top,0,h),a=0,b=len;
-      for(var i=0;i<18;i++){var m=(a+b)/2;if(run.getPointAtLength(m).y<y)a=m;else b=m}
-      var p=run.getPointAtLength(a),q=run.getPointAtLength(Math.min(len,a+6)),o=run.getPointAtLength(Math.max(0,a-6));
-      run.style.strokeDashoffset=len-a;boat.classList.toggle('on',!calm&&y>0);
-      boat.style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+(Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90)+'deg)';
-    };
-    if(window.ResizeObserver)new ResizeObserver(draw).observe(j);else addEventListener('resize',draw);
-    draw();onFrame(move);
-  }
+  /* designs 2 to 5: fetch the 3D scenes once the page is readable. Skipped on data saver and very slow connections */
+  if(!thrifty&&/\bh[2-5]\b/.test(document.body.className)&&window.WebGL2RenderingContext){var me=document.currentScript,sc=document.createElement('script');sc.src=me.src.replace(/homes\.js.*$/,'scenes.js?v='+me.dataset.scenes);sc.async=true;document.body.append(sc)}
 
   /* Home 3: the enquiry button takes the guest number with it */
   var go=$('.guests-go'),fg=$('#fg');
