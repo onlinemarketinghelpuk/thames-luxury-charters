@@ -48,7 +48,7 @@ Body text on white 13.2:1, on Tide pale 11.7:1, button text 7.1:1.
 - Motion: banners move, the river draws once on load, photos ease on hover. All of it stops with reduced motion. Legal pages stay still.
 - Colour never carries meaning alone: the guest finder also says "Holds up to 90 guests".
 
-## Home page designs 2 to 5
+## Home page designs 2 to 5, 7 and 8
 Each has one 3D idea that runs through every section. Same text, links and enquiry fields as Home 1.
 
 | Design | Idea | Main colours |
@@ -57,8 +57,10 @@ Each has one 3D idea that runs through every section. Same text, links and enqui
 | Home 3, Model fleet | The boats as models at sunset: boats that fit light up, lifting decks, line drawings, walnut river table with brass landmarks, enamel nameplates | White header, sunset over night, walnut, brass |
 | Home 4, Pop-up book | Paper that pops up, folds, turns and tears; a toy theatre for the fleet; lined envelopes | Dawn sky, cream paper, claret, night |
 | Home 5, Your guests | One small figure for every guest typed; crowds form 620, 235 and 90 | Blush, claret, apricot |
+| Home 7, Waterline | The classic order of Home 1 seen from the surface of the river. The headline changes colour where the water crosses it; each boat floats in its own block of river; the map is a layered depth chart | Floating white header, morning sky, river blue, night |
+| Home 8, Headline on the river | The classic order of Home 1 at blue hour. Words are solid ivory and brass letters traced from the display font in `brand.css`; champagne tower, glass domes, river of light | White header, inset rounded banner, navy, ivory, brass |
 
 - Boats are modelled from TLC's own photographs and keep their real relative sizes.
-- Words are always real page text, never part of a picture.
+- Words are always real page text, never part of a picture. Home 8 also draws two headings as solid letters; the real headings stay in the page for search engines and screen readers.
 - Every moving scene stops with the pause button. Reduced motion shows still scenes.
 - Scenes lower their resolution by themselves when a computer is slow.

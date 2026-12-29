@@ -1,4 +1,4 @@
-"""Home page designs 2 to 6, and the page that shows all six. Home 1 is the normal home page and is not touched here.
+"""Home page designs 2 to 8, and the page that shows all eight. Home 1 is the normal home page and is not touched here.
 Every design carries the same text, links and enquiry fields as Home 1. Layout lives in css/homes.css, behaviour in js/homes.js."""
 import os,re,json,math,shutil
 NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Bridge leaves, with the enquiry bar just below it.','A classic start that shows a little of everything.'),
@@ -6,9 +6,11 @@ NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Brid
 (3,'Model fleet','/home-3/','The three boats as 3D models at sunset. Move the guest slider and the boats that fit light up and come forward. Decks lift apart, and a river table shows the piers.','Visitors who first ask which boat fits their numbers.'),
 (4,'Pop-up book','/home-4/','A printed brochure that comes to life: paper London pops up from the page, leaflets unfold, the fleet takes the stage of a toy theatre and letters slide out of their envelopes.','A warm, playful, premium feel on a light background.'),
 (5,'Your guests','/home-5/','Visitors complete one sentence and a 3D party fills with exactly that many guests. Crowds form the numbers 620, 235 and 90, and the piers sit on a departure board.','Getting enquiries quickly, especially from adverts.'),
-(6,'Porthole','/home-6/','The film plays inside a brass porthole that opens to fill the screen. Dark throughout, with occasions on a 3D carousel.','Evening events, and the strongest first impression.')]
+(6,'Porthole','/home-6/','The film plays inside a brass porthole that opens to fill the screen. Dark throughout, with occasions on a 3D carousel.','Evening events, and the strongest first impression.'),
+(7,'Waterline','/home-7/','The classic order of Home 1, seen from the surface of the river: sky and city above, the hull and the deep below. The headline changes colour where the water crosses it, and each boat floats in its own block of river.','A fresh, daylight look that keeps a familiar layout.'),
+(8,'Headline on the river','/home-8/','The classic order of Home 1 at blue hour. The headline is built from solid letters standing in the Thames, and a boat sails between the lines. A champagne tower fills and each boat sits under a glass dome.','Evening events and a bold, modern first screen.')]
 def build(g):
-    UP,VID,_F,BY,E,ic,block,POSTS,pc,cards,planner,river,compare,SPEC,BOATBIG,SITE,HERE,RP,PIERS,OCC,BIZ,page,cta,TELH,TEL,strip,XY=(g[k] for k in 'UP VID _F BY E ic block POSTS pc cards planner river compare SPEC BOATBIG SITE HERE RP PIERS OCC BIZ page cta TELH TEL strip XY'.split())
+    fleet=g['fleet']; UP,VID,_F,BY,E,ic,block,POSTS,pc,cards,planner,river,compare,SPEC,BOATBIG,SITE,HERE,RP,PIERS,OCC,BIZ,page,cta,TELH,TEL,strip,XY=(g[k] for k in 'UP VID _F BY E ic block POSTS pc cards planner river compare SPEC BOATBIG SITE HERE RP PIERS OCC BIZ page cta TELH TEL strip XY'.split())
     p=BY['/']; x=re.sub(r'<p><img[^>]*river-blue[^>]*></p>','',block(p,'rich')); m=re.match(r'\s*<h2>(.*?)</h2>(.*)',x,re.S); IH,IT=m[1],m[2]
     f={c['title']:c for c in block(p,'featured')}; H1=E(p['h1']); SUB='Private charter boats for corporate events, weddings and parties, sailing from Tower Bridge.'
     S=lambda s: UP+'sliderimages/'+s; G=lambda s: UP+'galleryimages/'+s
@@ -99,21 +101,49 @@ def build(g):
 {MAP()}<section class="band"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div><div class="voices n3">{quote(QS[0],"big")}{quote(QS[1])}{quote(QS[2])}</div></div></section>
 <section class="band tight"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>{closing()}'''
 
+    # ---------- Homes 7 and 8: the classic order of Home 1, with 3D in every section ----------
+    ONE,TWO=re.match(r'(.*?) (Thames.*)',p['h1']).groups(); FL=f["Fleet"]["text"]
+    def fleet3(c):   # Home 1's guest finder and cards, with a 3D stage in place of each photo
+        h=fleet().replace('class="ph"','class="ph" data-3d').replace('cards three',f'cards three {c}')
+        for _,_,k in SPEC: h,n=re.subn(r'<li class="card boat"(?! data-k)(?=(?:(?!</li>).)*?/fleet/'+k+'/)',f'<li class="card boat" data-k="{BF[k][0]}"',h,count=1); assert n==1,k
+        return h
+    BAR=f'<div class="wrap lift">{planner()}</div>'; RIV=river(title='Choose where you board',text=PIERT)
+    tiles=lambda c: f'<section class="band tight"><div class="wrap"><div class="band-head"><h2>What are you planning?</h2></div><ul class="tiles {c}">'+''.join(f'<li><div class="pic">{im(PIC[k])}</div><div class="cap"><h3><a href="{f[k]["href"]}">{E(k)}</a></h3><p>{E(f[k]["text"])}</p></div></li>' for k in FOUR)+'</ul></div></section>'
+    fl=lambda c,k: f'<section class="band pale {c}"><div class="wrap"><div class="band-head row"><h2>{E(FL)}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div>{fleet3(k)}<p class="after">{TOUR}</p></div></section>'
+    voices=f'<div class="voices n3">{quote(QS[0],"big")}{quote(QS[1])}{quote(QS[2])}</div>'
+    news=lambda c: f'<section class="band {c}"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>'
+    LAB.clear(); dots8=''.join(dot(s,l,at,(d[0]*1.1,d[1]*1.1),an) for s,l,at,d,an in PIERS)   # Home 1's label positions
+    # Home 7's map: the same river drawn five times, each cut deeper, like a chart made of layered board
+    svg=re.search(r'<svg viewBox="-10 10.*?</svg>',RIV,re.S)[0]; view=re.search(r'viewBox="[^"]*"',svg)[0]; route=re.search(r'<path class="water[^>]*/>',svg)[0]
+    cuts=''.join(f'<svg class="cut c{i}" {view} aria-hidden="true" style="--i:{i}"><path d="{RP}"/></svg>' for i in range(5))
+    CHART=RIV.replace('class="river"','class="river chart"').replace(svg,f'<div class="deep">{cuts}{svg.replace(route,"")}</div>')
+    b7=f'''<section class="dive" data-scene7="dive"><div class="g3" data-3d></div><div class="flat">{im(HEAD,"The Elizabethan passing Tower Bridge",False)}</div><div class="wrap"><h1 data-t="{E(ONE)}&#10;{E(TWO)}"><span class="over">{E(ONE)} <br>{E(TWO)}</span></h1><div class="below"><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></section>
+{BAR}<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="rafts"><div class="raft">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div><div class="raft">{im(PIC["Personal Events"])}</div><div class="raft">{im(PIC["Weddings"])}</div></div></div></section>
+{tiles("tide")}{fl("","blocks")}{CHART}
+<section class="band pale sea7" data-scene7="sea"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div><div class="g3" data-3d></div></section>
+{news("surface")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta above7" id="enquire" data-scene7="above"><div class="g3" data-3d></div>')}'''
+    b8=f'''<section class="words" data-scene8="hero" data-words="{E(ONE)}|{E(TWO)}"><div class="panel8"><div class="g3" data-3d></div><div class="flat">{im(SUNSET,"The Dixie Queen at Tower Bridge at sunset",False)}</div><div class="wrap"><h1>{H1}</h1><div class="foot8"><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></div></section>
+{BAR}<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pour" data-scene8="tower"><div class="g3" data-3d></div><div class="ph flat">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div></div></div></section>
+{tiles("deep8")}{fl("","domes")}
+<section class="lit" data-scene8="lit"><div class="wrap"><div class="river-head"><h2>Choose where you board</h2><p>{PIERT}</p></div></div><div class="stage8"><div class="g3" data-3d></div><ul class="pier-dots">{dots8}</ul></div><div class="wrap">{chips}</div></section>
+<section class="band pale say8" data-scene8="marks"><div class="wrap"><div class="g3" data-3d></div><div class="band-head"><h2>What our guests say</h2></div>{voices}</div></section>
+{news("arc")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta float8" id="enquire" data-scene8="float" data-words="It&#x27;s wonderful|on water"><div class="g3" data-3d></div>')}'''
+
     ver=g['VER']
     def finish(path,n):
         fn=os.path.join(SITE,path.strip('/'),'index.html'); h=open(fn,encoding='utf8').read()
         h=h.replace('</head>',f'<link rel="stylesheet" href="../css/homes.css?v={ver("css/homes.css")}"></head>',1).replace('</body>',f'<script src="../js/homes.js?v={ver("js/homes.js")}" data-scenes="{ver("js/scenes.js")}" defer></script></body>',1)
         if n:
-            pk='<nav class="preview picks" aria-label="Home page designs"><a href="../homes/">All designs</a>'+''.join(f'<a href="{".."+u}"{" aria-current=page" if i==n else ""} aria-label="Home {i}, {t}">{i}</a>' for i,t,u,*_ in NAMES)+'</nav>'
+            pk='<nav class="preview picks" aria-label="Home page designs"><a href="../homes/">All<span> designs</span></a>'+''.join(f'<a href="{".."+u}"{" aria-current=page" if i==n else ""} aria-label="Home {i}, {t}">{i}</a>' for i,t,u,*_ in NAMES)+'</nav>'
             h,k=re.subn(r'<span class="preview">.*?</span>',lambda _:pk,h,count=1); assert k==1
         open(fn,'w',encoding='utf8',newline='\n').write(h)
-    for (n,t,u,*_),b in zip(NAMES[1:],(b2,b3,b4,b5,b6)):
+    for (n,t,u,*_),b in zip(NAMES[1:],(b2,b3,b4,b5,b6,b7,b8)):
         page(u,f'Home {n}: {t} | Thames Luxury Charters',p['desc'],b,[BIZ],cur='/',cls=f'hd h{n}',canon='/'); finish(u,n)
-    # ---------- all six side by side ----------
+    # ---------- all eight side by side ----------
     os.makedirs(f'{SITE}/img',exist_ok=True)
-    for i in range(1,7):
+    for i in range(1,len(NAMES)+1):
         s=f'{HERE}/shots/home-{i}.jpg'
         if os.path.exists(s): shutil.copy(s,f'{SITE}/img/home-{i}.jpg')
     li=''.join(f'<li><div class="ph"><img src="/img/home-{i}.jpg" alt="First screen of Home {i}" width="960" height="573"{"" if i<3 else " loading=lazy"}></div><h2><a href="{u}">Home {i}: {t}</a></h2><p>{d}</p><p class="best"><strong>Best for:</strong> {w[0].lower()+w[1:]}</p></li>' for i,t,u,d,w in NAMES)
-    page('/homes/','Six home page designs | Thames Luxury Charters','Six home page designs to compare.',f'<section class="post-head"><div class="wrap"><h1>Six home page designs</h1><p class="intro">Each one holds the same text, photos, links and enquiry fields, so you can judge the layout alone. Colours and type are the current placeholders and will follow the approved brand. Parts can be combined.</p></div></section><section class="picker"><div class="wrap"><ul>{li}</ul></div></section>',cls='hd homes'); finish('/homes/',0)
-    print('home designs: 5 pages and the overview')
+    page('/homes/','Eight home page designs | Thames Luxury Charters','Eight home page designs to compare.',f'<section class="post-head"><div class="wrap"><h1>Eight home page designs</h1><p class="intro">Each one holds the same text, photos, links and enquiry fields, so you can judge the layout alone. Colours and type are the current placeholders and will follow the approved brand. Parts can be combined.</p></div></section><section class="picker"><div class="wrap"><ul>{li}</ul></div></section>',cls='hd homes'); finish('/homes/',0)
+    print('home designs: 7 pages and the overview')

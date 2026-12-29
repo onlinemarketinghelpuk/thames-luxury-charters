@@ -1,4 +1,4 @@
-/* Behaviour for home page designs 2 to 6. site.js runs first. Every page still works without this file. */
+/* Behaviour for home page designs 2 to 8. site.js runs first. Every page still works without this file. */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=net.saveData||/2g/.test(net.effectiveType||'');
@@ -23,8 +23,8 @@
     if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(v.parentNode);else sync();
   });
 
-  /* designs 2 to 5: fetch the 3D scenes once the page is readable. Skipped on data saver and very slow connections */
-  if(!thrifty&&/\bh[2-5]\b/.test(document.body.className)&&window.WebGL2RenderingContext){var me=document.currentScript,sc=document.createElement('script');sc.src=me.src.replace(/homes\.js.*$/,'scenes.js?v='+me.dataset.scenes);sc.async=true;document.body.append(sc)}
+  /* all but Home 6: fetch the 3D scenes once the page is readable. Skipped on data saver and very slow connections */
+  if(!thrifty&&/\bh[2-578]\b/.test(document.body.className)&&window.WebGL2RenderingContext){var me=document.currentScript,sc=document.createElement('script');sc.src=me.src.replace(/homes\.js.*$/,'scenes.js?v='+me.dataset.scenes);sc.async=true;document.body.append(sc)}
 
   /* Home 3: the enquiry button takes the guest number with it */
   var go=$('.guests-go'),fg=$('#fg');

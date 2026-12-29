@@ -17,8 +17,8 @@ export class Bag{
   geo(g,col,o={}){
     const at=o.at||[0,0,0],r=o.r||[0,0,0],sc=o.s||[1,1,1];_m.compose(_v.set(...at),_q.setFromEuler(_e.set(...r)),_s.set(...sc));
     if(this.base)_m.premultiply(this.base);
-    const flip=_m.determinant()<0,h=g.clone().applyMatrix4(_m),P=h.attributes.position,N=h.attributes.normal,b=this.p.length/3,own=h.attributes.color;_c.set(col||'#fff');
-    for(let k=0;k<P.count;k++){this.p.push(P.getX(k),P.getY(k),P.getZ(k));this.n.push(N.getX(k),N.getY(k),N.getZ(k));own?this.c.push(own.getX(k),own.getY(k),own.getZ(k)):this.c.push(_c.r,_c.g,_c.b);this.g.push(o.glow||0)}
+    const flip=_m.determinant()<0,h=g.clone().applyMatrix4(_m),P=h.attributes.position,N=h.attributes.normal,b=this.p.length/3,own=h.attributes.color,G=h.attributes.glow;_c.set(col||'#fff');
+    for(let k=0;k<P.count;k++){this.p.push(P.getX(k),P.getY(k),P.getZ(k));this.n.push(N.getX(k),N.getY(k),N.getZ(k));own?this.c.push(own.getX(k),own.getY(k),own.getZ(k)):this.c.push(_c.r,_c.g,_c.b);this.g.push(G?G.getX(k):o.glow||0)}
     const I=h.index,n=I?I.count:P.count;for(let k=0;k<n;k+=3){const a=I?I.getX(k):k,d=I?I.getX(k+1):k+1,e=I?I.getX(k+2):k+2;flip?this.i.push(b+a,b+e,b+d):this.i.push(b+a,b+d,b+e)}
     h.dispose();return this}
   box(w,h,d,at,col,o={}){return this.geo(new T.BoxGeometry(w,h,d),col,{...o,at})}
@@ -150,4 +150,14 @@ function loop(now){
     if(drew&&gap<400){if(gap>27){slow++;fast=0}else if(gap<18.5){fast++;slow=Math.max(0,slow-.25)}if(slow>22&&quality>.55){quality=Math.max(.55,quality-.12);slow=0}if(fast>500&&quality<1){quality=Math.min(1,quality+.08);fast=0}}}
   if(live||views.some(v=>v.on&&v.wake))kick()}
 export const stats=()=>({quality,views:views.map(v=>({on:v.on,p:+v.p.toFixed(3),w:v.w,h:v.h})),info:R&&{calls:R.info.render.calls,tris:R.info.render.triangles}});
+// clear glass: nearly invisible face on, bright at the rim. Works for single and repeated (instanced) shapes
+export const glass=(o={})=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:o.side??T.DoubleSide,uniforms:{rim:{value:new T.Color(o.rim||'#ffffff')},body:{value:new T.Color(o.body||'#dfeaf7')},lo:{value:o.lo??.05},hi:{value:o.hi??.8},pw:{value:o.pow??2.4},L:{value:new T.Vector3(-.5,.75,.6).normalize()}},
+  vertexShader:`varying vec3 vN,vV;void main(){vec4 p=vec4(position,1.);vec3 n=normal;
+  #ifdef USE_INSTANCING
+  p=instanceMatrix*p;n=mat3(instanceMatrix)*n;
+  #endif
+  vec4 w=modelMatrix*p;vN=normalize(mat3(modelMatrix)*n);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`varying vec3 vN,vV;uniform vec3 rim,body,L;uniform float lo,hi,pw;void main(){vec3 N=normalize(vN);if(dot(N,vV)<0.)N=-N;float f=pow(1.-clamp(dot(N,vV),0.,1.),pw),s=pow(max(dot(N,normalize(L+vV)),0.),90.)+.5*pow(max(dot(N,normalize(vec3(.8,.35,.5)+vV)),0.),160.);gl_FragColor=vec4(mix(body,rim,f)+s,clamp(lo+f*hi+s,0.,1.));
+  #include <colorspace_fragment>
+  }`});
 export const project=(p,cam,w,h)=>{const q=p.clone().project(cam);return[(q.x*.5+.5)*w,(-q.y*.5+.5)*h,q.z]};
