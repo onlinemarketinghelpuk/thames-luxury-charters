@@ -135,7 +135,7 @@ def build(g):
         h=h.replace('</head>',f'<link rel="stylesheet" href="../css/homes.css?v={ver("css/homes.css")}"></head>',1).replace('</body>',f'<script src="../js/homes.js?v={ver("js/homes.js")}" data-scenes="{ver("js/scenes.js")}" defer></script></body>',1)
         if n:
             pk='<nav class="preview picks" aria-label="Home page designs"><a href="../homes/">All<span> designs</span></a>'+''.join(f'<a href="{".."+u}"{" aria-current=page" if i==n else ""} aria-label="Home {i}, {t}">{i}</a>' for i,t,u,*_ in NAMES)+'</nav>'
-            h=footers.build(n,h,im(BRIDGE))
+            h=footers.build(n,h)
             h,k=re.subn(r'<span class="preview">.*?</span>',lambda _:pk,h,count=1); assert k==1
         open(fn,'w',encoding='utf8',newline='\n').write(h)
     for (n,t,u,*_),b in zip(NAMES[1:],(b2,b3,b4,b5,b6,b7,b8)):
