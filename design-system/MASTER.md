@@ -54,7 +54,7 @@ Each has one 3D idea that runs through every section. Same text, links and enqui
 | Design | Idea | Main colours |
 |---|---|---|
 | Home 2, River voyage | One journey through a 3D London, day to night | Sky, sunset, night |
-| Home 3, Model fleet | The boats as models at sunset: boats that fit light up, lifting decks, line drawings, walnut river table with brass landmarks, enamel nameplates | Sunset over night, walnut, brass |
+| Home 3, Model fleet | The boats as models at sunset: boats that fit light up, lifting decks, line drawings, walnut river table with brass landmarks, enamel nameplates | White header, sunset over night, walnut, brass |
 | Home 4, Pop-up book | Paper that pops up, folds, turns and tears; a toy theatre for the fleet; lined envelopes | Dawn sky, cream paper, claret, night |
 | Home 5, Your guests | One small figure for every guest typed; crowds form 620, 235 and 90 | Blush, claret, apricot |
 

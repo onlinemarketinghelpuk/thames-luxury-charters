@@ -14,12 +14,12 @@
 .chips a{display:flex;align-items:center;min-height:2.75rem;padding:.35rem .95rem;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.4);color:#fff;text-decoration:none;transition:background .2s,color .2s}.chips a:hover{background:#fff;color:var(--night)}
 .side{display:grid;gap:2rem clamp(2rem,6vw,6rem)}.side>*{min-width:0}.side>div p{margin-top:1.1rem}@media(min-width:62rem){.side>div:has(+.rows){position:sticky;top:7rem;align-self:start}}
 @media(min-width:62rem){.side{grid-template-columns:1fr 1.9fr}}
-/* light header, designs 2 and 4 */
-.h2 .top,.h4 .top{background:#fff;color:var(--night);box-shadow:0 1px 0 var(--line)}
-.h2 .top .brand,.h4 .top .brand,.h2 .nav>ul>li>a,.h4 .nav>ul>li>a,.h2 .menu-btn,.h4 .menu-btn{color:var(--night)}
-.h2 .top .brand img,.h4 .top .brand img{filter:brightness(0) opacity(.86)}
-.h2 .top :focus-visible,.h4 .top :focus-visible{outline-color:var(--claret)}
-@media(max-width:74rem){.h2 .menu-btn,.h4 .menu-btn{border-color:var(--night)}.h2 .nav>ul>li,.h4 .nav>ul>li{border-color:var(--line)}.h2 .nav ul ul a,.h4 .nav ul ul a,.h2 .nav ul ul a:hover,.h4 .nav ul ul a:hover{color:var(--text)}}
+/* light header, designs 2, 3 and 4 */
+:is(.h2,.h3) .top,.h4 .top{background:#fff;color:var(--night);box-shadow:0 1px 0 var(--line)}
+:is(.h2,.h3) .top .brand,.h4 .top .brand,:is(.h2,.h3) .nav>ul>li>a,.h4 .nav>ul>li>a,:is(.h2,.h3) .menu-btn,.h4 .menu-btn{color:var(--night)}
+:is(.h2,.h3) .top .brand img,.h4 .top .brand img{filter:brightness(0) opacity(.86)}
+:is(.h2,.h3) .top :focus-visible,.h4 .top :focus-visible{outline-color:var(--claret)}
+@media(max-width:74rem){:is(.h2,.h3) .menu-btn,.h4 .menu-btn{border-color:var(--night)}:is(.h2,.h3) .nav>ul>li,.h4 .nav>ul>li{border-color:var(--line)}:is(.h2,.h3) .nav ul ul a,.h4 .nav ul ul a,:is(.h2,.h3) .nav ul ul a:hover,.h4 .nav ul ul a:hover{color:var(--text)}}
 
 /* ===== 3D scenes, designs 2 to 5. Drawn by js/scenes.js; html.on3d is set once they run. Without them the pages show photographs ===== */
 .c3{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;pointer-events:none}.drawn>.c3{opacity:1}
@@ -91,8 +91,8 @@ html:not(.on3d) :is(.v-say,.turn){min-height:0;padding-block:2rem}
 .on3d :is(.lift3,.blue,.climb,.crowd,.laid) .hold{position:sticky;top:0;height:100svh;overflow:clip}
 .trio{position:relative;background:var(--night-deep);color:#fff}
 .trio-head{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.75rem 3rem;align-items:end;justify-content:space-between;padding-block:clamp(1.75rem,3vw,2.75rem) clamp(1.25rem,2.2vw,2rem)}
-.trio h1{color:#fff;font-size:clamp(2.6rem,4.9vw,5.2rem)}.trio-head p{max-width:27rem;font-size:1.15rem;line-height:1.5}
-.panels{position:relative;display:flex;height:clamp(22rem,calc(100svh - 24rem),46rem);gap:4px}.on3d .panels{gap:0}.trio .panels>.g3{inset:-11rem 0 0}
+.trio h1{color:#fff;font-size:clamp(2.6rem,4.7vw,4.7rem)}.on3d .trio-head p{text-shadow:0 0 14px var(--night),0 1px 3px var(--night)}.trio-head p{max-width:27rem;font-size:1.15rem;line-height:1.5}
+.panels{position:relative;display:flex;height:clamp(22rem,calc(100svh - 24rem),46rem);gap:4px}.on3d .panels{gap:0}.trio .panels>.g3{inset:calc(var(--head,11rem)*-1) 0 0}
 .panel{position:relative;flex:1 1 0;min-width:0;isolation:isolate}.panel .ph{position:absolute;inset:0;border-radius:0;z-index:-1}
 .on3d .panels::after{content:"";position:absolute;inset:auto 0 0;height:min(17rem,60%);background:linear-gradient(to top,rgb(28 11 56/.94),rgb(28 11 56/.72) 45%,transparent);pointer-events:none}.on3d .panel{z-index:1}html:not(.on3d) .panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(28 11 56/.95),rgb(28 11 56/.62) 42%,transparent 84%)}
 .panel .info{position:absolute;inset:auto 0 0;padding:clamp(1rem,2vw,1.75rem) 1rem;text-align:center;transition:opacity .4s}
@@ -128,7 +128,7 @@ html:not(.on3d) :is(.v-say,.turn){min-height:0;padding-block:2rem}
 @media(min-width:62rem){.fx .deal{height:230svh}.fx .deal .hold{position:sticky;top:0;height:100svh}.fx .deal .cards>*{will-change:transform;background:#fff;box-shadow:0 30px 60px -34px rgb(28 11 56/.6);border-radius:var(--r);padding:.7rem .7rem 1.6rem}.fx .deal .cards>*>:not(.ph){margin-inline:.7rem}}
 .sail3 .g3{z-index:-1}.on3d .sail3{min-height:112svh;display:grid;align-items:end;padding-block:4rem 5rem}.on3d .sail3>img,.on3d .sail3::after{display:none}.on3d .sail3 h2,.on3d .sail3 .wrap>p{text-shadow:0 0 24px var(--night-deep),0 0 60px var(--night-deep)}
 @media(max-width:52rem){
-  .panels{flex-direction:column;height:auto}.panel{flex:none;height:15rem}.panel .info{text-align:left;padding:1.1rem 1.25rem}.panel .num{font-size:3.6rem}.panel .det{display:none}.trio .panels>.g3{inset:0}.on3d .panels::after{inset:0;height:auto;background:linear-gradient(90deg,rgb(28 11 56/.88),rgb(28 11 56/.55) 34%,transparent 62%)}
+  .panels{flex-direction:column;height:auto}.panel{flex:none;height:15rem}.panel .info{text-align:left;padding:1.1rem 1.25rem}.panel .num{font-size:3.6rem}.panel .det{display:none}.trio .panels>.g3{inset:0}.on3d .panels::after{inset:0;height:auto;background:linear-gradient(var(--night-deep),transparent 9rem),linear-gradient(90deg,rgb(28 11 56/.88),rgb(28 11 56/.55) 34%,transparent 62%)}
   .deckbar .wrap{flex-direction:column;align-items:stretch}.deckbar .finder{gap:.5rem}
   .on3d .lift3,.on3d .blue{height:auto}.on3d .lift3 .hold,.on3d .blue .hold{position:relative;height:auto}.lift3 .g3,.blue .g3{position:relative;inset:auto;height:62svh}.lift3 .col{padding-block:1rem 3.5rem}.lift3,.blue{padding-top:3rem}.blue .wrap{padding-block:1rem 3rem}
   .h3 .compare{font-size:1rem}.h3 .compare :is(td,th){min-width:0;padding-inline:.3rem}.h3 .compare thead th a{font-size:1.15rem}
