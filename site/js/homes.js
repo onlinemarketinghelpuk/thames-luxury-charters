@@ -35,6 +35,23 @@
   var go=$('.guests-go'),fg=$('#fg');
   if(go&&fg){var base=go.getAttribute('href').split('?')[0],put=function(){go.href=base+'?guests='+fg.value;go.textContent='Enquire for '+fg.value+' guests'};fg.addEventListener('input',put);addEventListener('pageshow',put);put()}
 
+  /* Home 2: the hero film. It plays only the shots on the river. The last picture of each shot stays on a canvas and fades into the next */
+  var sky=$('.view2');
+  if(sky&&!calm&&!thrifty){
+    var film=$('video',sky),last=$('canvas',sky),shots=JSON.parse(sky.dataset.shots),shot=0,jumping=false,inView=true,rolling=false,tick2=0,
+      cue=function(){film.currentTime=shots[shot][0];film.style.objectPosition=shots[shot][2]+'% 50%'},
+      watch=function(){tick2=0;if(!rolling)return;
+        if(!jumping&&film.currentTime>=shots[shot][1]){jumping=true;last.width=film.videoWidth;last.height=film.videoHeight;last.getContext('2d').drawImage(film,0,0);last.style.objectPosition=film.style.objectPosition;last.className='up';shot=(shot+1)%shots.length;cue()}
+        tick2=requestAnimationFrame(watch)},
+      sync2=function(){rolling=!halted&&inView&&!document.hidden;if(!rolling){film.pause();return}
+        if(!film.src){film.addEventListener('loadedmetadata',function(){film.defaultPlaybackRate=film.playbackRate=.6;cue()},{once:true});film.src=film.dataset.src}
+        var p=film.play();if(p)p.catch(function(){});if(!tick2)tick2=requestAnimationFrame(watch)};
+    film.addEventListener('playing',function(){film.className='up'},{once:true});
+    film.addEventListener('seeked',function(){if(jumping){last.className='';jumping=false}});
+    films.push(sync2);document.addEventListener('visibilitychange',sync2);
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){inView=e[e.length-1].isIntersecting;sync2()}).observe(sky);else sync2();
+  }
+
   /* Home 2: the map of the real river lies in 3D space. The page scroll flies along it from pier to pier */
   var rt=$('.route2');
   if(rt&&!calm){

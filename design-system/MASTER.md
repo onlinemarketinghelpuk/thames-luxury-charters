@@ -53,9 +53,9 @@ Same text, links and enquiry fields as Home 1. Homes 2 to 5 use only TLC's own f
 
 | Design | Idea | Main colours |
 |---|---|---|
-| Home 2, London from the air | Aerial photo, then a flight over a map of the real Thames with a photo standing at every pier; boats in film rows, events along a river bend | White header, sunset peach, dusk violet |
+| Home 2, London from the air | Aerial photo that fades into a film of the boats on the river, afternoon to night, then a flight over a map of the real Thames with a photo standing at every pier; boats in film rows, events along a river bend | White header, sunset peach, dusk violet |
 | Home 3, Three boats | Three films side by side with the guest slider; each boat's own rooms; compare table; pier list with one changing photo | White, pale river blue, night |
-| Home 4, Photo album | Tilted drifting wall of photos and films; album that slides sideways; framed prints on claret; contact sheet of piers | White, rose, claret |
+| Home 4, Photo album | Tilted drifting wall of photos and films; album that slides sideways; framed prints on indigo; contact sheet of piers | TLC website colours: white, indigo `#30315d`, bronze, river blue |
 | Home 5, One sentence | One sentence to complete over a film that changes with the occasion; six photo steps; mixed-size photo grid; boats sized by capacity | Purple header, blush, claret, fireworks |
 | Home 6, Porthole | The film in a brass porthole, then an evening on board: porthole fleet, brass pier dial, cabin windows | Night, brass, sunset |
 | Home 7, Waterline | The classic order of Home 1 seen from the surface of the river. The headline changes colour where the water crosses it; each boat floats in its own block of river; the map is a layered depth chart | Floating white header, morning sky, river blue, night |
@@ -64,7 +64,7 @@ Same text, links and enquiry fields as Home 1. Homes 2 to 5 use only TLC's own f
 - The Home 2 map is drawn from OpenStreetMap (`build/map/`): real streets, building shapes and heights. The line "Map data © OpenStreetMap contributors" must stay on the map.
 - TLC photos on Homes 2 to 5 are resized WebP copies in `site/img/photo/` (`build/photos.py`).
 - Boats on Homes 6 to 8 are modelled from TLC's own photographs and keep their real relative sizes.
-- Footers (`build/footers.py`) all hold the same text and links. Home 2: dusk violet with a peach river line and piers. Homes 3 to 8 keep the classic order (logo, contact, link columns, closing line) in the colours of their own header and closing scene: 3 night, carrying on from Tower Bridge at night, 4 rose with a centred logo and claret bar, 5 purple, carrying on from the fireworks, 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into. Home 1 and all other pages keep the normal footer.
+- Footers (`build/footers.py`) all hold the same text and links. Home 2: dusk violet with a peach river line and piers. Homes 3 to 8 keep the classic order (logo, contact, link columns, closing line) in the colours of their own header and closing scene: 3 night, carrying on from Tower Bridge at night, 4 indigo with the arch from TLC's header, a centred logo and a white closing line, as on their website, 5 purple, carrying on from the fireworks, 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into. Home 1 and all other pages keep the normal footer.
 - Words are always real page text, never part of a picture.
 - Every moving scene stops with the pause button. Reduced motion shows still scenes.
 - Scenes lower their resolution by themselves when a computer is slow.
