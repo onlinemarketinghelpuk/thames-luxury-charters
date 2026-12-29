@@ -19,7 +19,7 @@ def build(n,h):
     elif n==4: x=f'<div class="wrap">{brand}{cols(5)}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
     elif n==5: x=f'<div class="wrap"><div class="f-grid"><div>{brand}</div>{cols(4)}</div>{talk}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
     elif n==6: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
-    elif n==7: x=f'<div class="wrap"><div class="f-panel"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div></div>{base}</div>'
-    else: x=f'<div class="f-panel"><div class="wrap"><div class="f-grid">{cols(4)}<div>{brand}{talk}</div></div>{base}</div></div>'
+    elif n==7: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
+    else: x=f'<div class="wrap"><div class="f-grid">{cols(4)}<div>{brand}{talk}</div></div>{base}</div>'
     links=lambda s: sorted(re.findall(r'href="([^"]*)"',s)); assert links(x)==links(f),n
     return h[:a]+f'<footer class="foot f{n}">{x}</footer>'+h[b:]

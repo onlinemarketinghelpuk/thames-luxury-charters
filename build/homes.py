@@ -8,7 +8,7 @@ NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Brid
 (5,'Your guests','/home-5/','Visitors complete one sentence and a 3D party fills with exactly that many guests. Crowds form the numbers 620, 235 and 90, and the piers sit on a departure board.','Getting enquiries quickly, especially from adverts.'),
 (6,'Porthole','/home-6/','The film plays inside a brass porthole that opens to fill the screen. Dark throughout, with occasions on a 3D carousel.','Evening events, and the strongest first impression.'),
 (7,'Waterline','/home-7/','The classic order of Home 1, seen from the surface of the river: sky and city above, the hull and the deep below. The headline changes colour where the water crosses it, and each boat floats in its own block of river.','A fresh, daylight look that keeps a familiar layout.'),
-(8,'London in a glass','/home-8/','The classic order of Home 1, opened with a toast: Tower Bridge and the Elizabethan stand in a champagne glass at sunset, with the enquiry card beside it. A champagne tower fills and each boat sits under a glass dome.','Celebrations and corporate hospitality.')]
+(8,'The river','/home-8/','One 3D Thames winds down the whole page, past every section, through a white model of London. The Dixie Queen leads the way as you scroll, the fleet lies moored on it, the piers stand along it and it opens into the sea at the foot.','A light, modern look that leads visitors from the first screen to the enquiry.')]
 def build(g):
     fleet=g['fleet']; UP,VID,_F,BY,E,ic,block,POSTS,pc,cards,planner,river,compare,SPEC,BOATBIG,SITE,HERE,RP,PIERS,OCC,BIZ,page,cta,TELH,TEL,strip,XY=(g[k] for k in 'UP VID _F BY E ic block POSTS pc cards planner river compare SPEC BOATBIG SITE HERE RP PIERS OCC BIZ page cta TELH TEL strip XY'.split())
     p=BY['/']; x=re.sub(r'<p><img[^>]*river-blue[^>]*></p>','',block(p,'rich')); m=re.match(r'\s*<h2>(.*?)</h2>(.*)',x,re.S); IH,IT=m[1],m[2]
@@ -112,7 +112,6 @@ def build(g):
     fl=lambda c,k: f'<section class="band pale {c}"><div class="wrap"><div class="band-head row"><h2>{E(FL)}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div>{fleet3(k)}<p class="after">{TOUR}</p></div></section>'
     voices=f'<div class="voices n3">{quote(QS[0],"big")}{quote(QS[1])}{quote(QS[2])}</div>'
     news=lambda c: f'<section class="band {c}"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>'
-    LAB.clear(); dots8=''.join(dot(s,l,at,(d[0]*1.1,d[1]*1.1),an) for s,l,at,d,an in PIERS)   # Home 1's label positions
     # Home 7's map: the same river drawn five times, each cut deeper, like a chart made of layered board
     svg=re.search(r'<svg viewBox="-10 10.*?</svg>',RIV,re.S)[0]; view=re.search(r'viewBox="[^"]*"',svg)[0]; route=re.search(r'<path class="water[^>]*/>',svg)[0]
     cuts=''.join(f'<svg class="cut c{i}" {view} aria-hidden="true" style="--i:{i}"><path d="{RP}"/></svg>' for i in range(5))
@@ -122,12 +121,17 @@ def build(g):
 {tiles("tide")}{fl("","blocks")}{CHART}
 <section class="band pale sea7" data-scene7="sea"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div><div class="g3" data-3d></div></section>
 {news("surface")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta above7" id="enquire" data-scene7="above"><div class="g3" data-3d></div>')}'''
-    b8=f'''<section class="toast"><div class="panel8" data-scene8="hero"><div class="g3" data-3d></div><div class="flat">{im(SUNSET,"The Dixie Queen at Tower Bridge at sunset",False)}</div><div class="wrap"><div class="copy8"><h1>{H1}</h1><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></div><div class="wrap card8">{planner()}</div></section>
-<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pour" data-scene8="tower"><div class="g3" data-3d></div><div class="ph flat">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div></div></div></section>
-{tiles("deep8")}{fl("","domes")}
-<section class="lit" data-scene8="lit"><div class="wrap"><div class="river-head"><h2>Choose where you board</h2><p>{PIERT}</p></div></div><div class="stage8"><div class="g3" data-3d></div><ul class="pier-dots">{dots8}</ul></div><div class="wrap">{chips}</div></section>
-<section class="band pale say8" data-scene8="marks"><div class="wrap"><div class="g3" data-3d></div><div class="band-head"><h2>What our guests say</h2></div>{voices}</div></section>
-{news("arc")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta float8" id="enquire" data-scene8="float" data-words="It&#x27;s wonderful|on water"><div class="g3" data-3d></div>')}'''
+    # Home 8: one river runs down the page behind every section. Its course is worked out from where these blocks stand (build/3d/src/home8.js)
+    shot=lambda k: f'<li><div class="pic">{im(PIC[k])}</div><div class="cap"><h3><a href="{f[k]["href"]}">{E(k)}</a></h3><p>{E(f[k]["text"])}</p></div></li>'
+    berths=''.join(f'<li><a href="/pier-information/{s}/">{E(l)}</a></li>' for s,l,*_ in PIERS)
+    b8=f'''<div class="g3 run8" data-3d></div><section class="src8"><div class="flat">{im(BRIDGE,"The Dixie Queen sailing under the raised Tower Bridge",False)}</div><div class="wrap"><div class="copy8"><h1>{H1}</h1><p>{SUB}</p><div class="acts">{WATCH("line")}</div></div></div></section>
+{BAR}<section class="isle8"><div class="wrap"><div class="col"><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pic8">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div></div></section>
+<section class="shore8"><div class="wrap"><div class="band-head"><h2>What are you planning?</h2></div><ul class="r1">{shot(FOUR[0])}{shot(FOUR[1])}</ul><ul class="r2">{shot(FOUR[2])}{shot(FOUR[3])}</ul></div></section>
+<section class="quay8"><div class="wrap"><div class="band-head row"><h2>{E(FL)}</h2><a class="btn line" href="/fleet/">Compare the fleet</a></div>{fleet3("moor").replace(" data-3d","")}<p class="after">{TOUR}</p></div></section>
+<section class="pier8"><div class="wrap"><div class="col"><h2>Choose where you board</h2><p>{PIERT}</p></div><ul class="berths">{berths}</ul></div></section>
+<section class="say8"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div></section>
+<section class="news8"><div class="wrap"><div class="band-head row"><h2>Latest news</h2>{ALLNEWS}</div>{cards(NEWS,"three")}</div></section>
+{closing(False).replace('<section class="cta" id="enquire">','<section class="cta sea8" id="enquire">')}'''
 
     ver=g['VER']
     def finish(path,n):
