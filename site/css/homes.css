@@ -86,6 +86,7 @@ html:not(.on3d) :is(.v-say,.turn){min-height:0;padding-block:2rem}
 /* in 3D space a flat list can lie in front of its own items: let clicks through to them */
 .fx :is(.fold ul,.deal .cards,.toss ul,.prism ul){pointer-events:none}.fx :is(.fold li,.deal .cards>*,.toss li,.prism li){pointer-events:auto}
 /* ===== Home 3: the model fleet ===== */
+@media(min-width:62.01rem){.h3 .pause3d{left:auto;right:1.25rem;bottom:11.5rem}}
 .g3{position:absolute;inset:0;pointer-events:none;overflow:hidden}html:not(.on3d) .g3{display:none}
 .on3d :is(.lift3,.blue,.climb,.crowd,.laid) .hold{position:sticky;top:0;height:100svh;overflow:clip}
 .trio{position:relative;background:var(--night-deep);color:#fff}.on3d .trio{background:#b4d0ef;color:var(--night)}
