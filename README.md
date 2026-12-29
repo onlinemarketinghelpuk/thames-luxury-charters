@@ -21,6 +21,7 @@ Static HTML preview of the eight templates for the SilverStripe to WordPress mov
 - Menus, forms, films and motion: `site/js/site.js`
 - Home page designs 2 to 8: `build/homes.py`, `site/css/homes.css` and `site/js/homes.js`. Pictures for the comparison page: `build/shots/`
 - 3D scenes: `build/3d/src/`, see below
+- Photo descriptions (alt text): `build/alt.json`, by file name. Landmark texts on Pier information: `build/landmarks.json`
 - Page content and templates: `build/build.py`, then run the commands below. Do not edit the HTML in `site/` by hand, because the build overwrites it.
 
 ```

@@ -18,16 +18,16 @@ const riverMat=u=>new T.ShaderMaterial({uniforms:u,transparent:true,depthWrite:f
     }gl_FragColor=vec4(c,al);}`});
 const box=(e,o)=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top-o,b:r.bottom-o,w:r.width,h:r.height,x:(r.left+r.right)/2,y:(r.top+r.bottom)/2-o}};
 // the course of the river, taken from where the words and photographs stand. Each point is [x, y, half width], in page pixels and model units
-function course(M,W,U){const o=M.getBoundingClientRect().top,b=q=>{const e=$(q,M);return e&&box(e,o)},h=b('.src8'),bar=b('.lift'),is=b('.isle8'),col=b('.isle8 .col'),ph=b('.isle8 .pic8'),t1=b('.shore8 .r1'),t2=b('.shore8 .r2'),qs=all('.quay8 .boat .ph',M).map(e=>box(e,o)),be=b('.berths'),v=b('.say8 .voices'),vh=b('.say8 .band-head'),n=b('.news8 .cards'),nh=b('.news8 .band-head'),th=b('.shore8 .band-head'),pc=b('.pier8 .col'),s=b('.sea8'),phone=innerWidth<=832,P=[],k={},put=(...a)=>P.push(...a);
-  if(!phone){const wrap=b('.src8 .wrap'),L=wrap.l+20,R=wrap.r-20,w=R-L,xb=L+w*.735,br=w*.0105/(U/40)*.42;k.bridge={x:xb,y:h.t+h.h*.47,s:clamp(w/U/34*.42,.3,.5)};const hb=k.bridge.s*16.5;
-    put([xb,h.t-420,hb],[xb,h.t-60,hb],[xb,h.t+h.h*.47,hb],[xb-w*.015,h.t+h.h*.86,hb*.86]);
-    const xi=(col.r+ph.l)/2;put([xi+w*.06,bar.b+70,3.3],[xi,is.t+is.h*.36,2.7],[xi,is.b-is.h*.3,2.7],[xi+w*.1,is.b+10,2.7]);
+function course(M,W,U){const o=M.getBoundingClientRect().top,b=q=>{const e=$(q,M);return e&&box(e,o)},h=b('.src8'),c8=b('.copy8'),pf=b('.plan8'),is=b('.isle8'),col=b('.isle8 .col'),ph=b('.isle8 .pic8'),t1=b('.shore8 .r1'),t2=b('.shore8 .r2'),qs=all('.quay8 .boat .ph',M).map(e=>box(e,o)),be=b('.berths'),v=b('.say8 .voices'),vh=b('.say8 .band-head'),n=b('.news8 .cards'),nh=b('.news8 .band-head'),th=b('.shore8 .band-head'),pc=b('.pier8 .col'),s=b('.sea8'),phone=innerWidth<=832,P=[],k={},put=(...a)=>P.push(...a);
+  if(!phone){const wrap=b('.src8 .wrap'),L=wrap.l+20,R=wrap.r-20,w=R-L,gp=c8.l-pf.r,xb=pf.r+gp*.425,by=h.t+h.h*.5;k.bridge={x:xb,y:by,s:clamp(gp/U/44*1.02,.2,.52)};const hb=k.bridge.s*16.5;
+    put([xb,h.t-420,hb],[xb,h.t-60,hb],[xb,by,hb],[xb-w*.008,h.b-90,hb*.9]);
+    const xi=(col.r+ph.l)/2;put([lerp(xb,xi,.4)+w*.02,h.b+90,3.5],[xi,is.t+is.h*.36,2.7],[xi,is.b-is.h*.3,2.7],[xi+w*.1,is.b+10,2.7]);
     const xr=R-w*.085,xl=L+w*.085;put([xr-w*.02,t1.t-40,2.7],[xr,t1.t+t1.h*.35,2.6],[xr,t1.b-t1.h*.2,2.6]);const mid=(t1.b+t2.t)/2;put([L+w*.62,mid-14,2],[L+w*.36,mid+14,2]);put([xl,t2.t+t2.h*.25,2.6],[xl,t2.b-t2.h*.15,2.6]);
     const q=qs[0],y=q.y+q.h*.12,hq=q.h*.80/(2*U*K);put([xl-w*.035,q.t-150,2.6],[L-w*.012,y-70,hq*.8],[L+w*.15,y-2,hq],[L+w*.4,y,hq],[L+w*.68,y,hq],[R-w*.02,y+8,hq*.9]);k.quay=y;
     put([W+190,y+230,3],[W+200,be.t-330,3],[be.x+be.w*.2,be.t-70,2.6]);const m=7;for(let i=0;i<=m;i++)put([be.x+Math.sin(i*1.9+.6)*be.w*.045,be.t+be.h*(.06+.88*i/m),2.2]);
     const gy=(be.b+vh.t)/2;put([L+w*.44,gy-6,2.3],[L+w*.2,gy+34,2.3],[xl,v.t+v.h*.15,2.7],[xl,v.b-v.h*.1,2.7]);const ny=(v.b+nh.t)/2;put([L+w*.24,ny-14,2.3],[L+w*.55,ny+8,2.3],[n.r-n.w*.335,n.t+n.h*.4,2.7],[L+w*.62,n.b+20,3.2]);
-  }else{const L=0,R=W;k.bridge={x:W*.5,y:h.t+h.h*.615,s:clamp(W/U*.92/44,.2,.6)};const hb=k.bridge.s*16.5;
-    const by=k.bridge.y;put([W+260,by-190,hb*.45],[W*.86,by-165,hb*.6],[W*.5,by-70,hb],[W*.5,by,hb],[W*.5,h.b-40,hb*.95],[W*.56,h.b+80,hb*.8]);
+  }else{const L=0,R=W;k.bridge={x:W*.5,y:lerp(c8.b,pf.t,.44),s:clamp(W/U*.92/44,.2,.6)};const hb=k.bridge.s*16.5;
+    const by=k.bridge.y;put([W+260,by-190,hb*.45],[W*.86,by-165,hb*.6],[W*.5,by-70,hb],[W*.5,by,hb],[W*.5,pf.t+10,hb*.95],[W*.56,pf.t+130,hb*.8],[W*.8,pf.b-40,2.8]);
     put([W-6,is.t+40,2.3],[W+8,is.t+is.h*.5,2.1],[W+6,th.b-6,2]);put([W*.5,t1.t-50,1.6],[-40,t1.t+80,2],[-60,t2.b-120,2]);
     const hq=q=>q.h*.74/(2*U*K);qs.forEach((q,i)=>{const y=q.y+q.h*.12,a=i%2?W+70:-70,z=W-a;put([a,q.t-30,2],[W*.22*(i%2?0:1)+W*.78*(i%2?1:0),y,hq(q)],[W*.78*(i%2?0:1)+W*.22*(i%2?1:0),y,hq(q)],[z,q.b+60,2])});
     const x=be.l+30;put([W+50,pc.t-20,2],[W+46,pc.b-30,1.9],[W*.52,be.t-62,1.4],[x+6,be.t-20,1.3]);for(let i=0;i<=6;i++)put([x+Math.sin(i*2)*5,be.t+be.h*(.04+.92*i/6),1.25]);
@@ -54,15 +54,15 @@ const run=M=>view(M,v=>{
     scene();ready=true;v.wake=true}
   function scene(){const o=M.getBoundingClientRect().top,ph=K1.phone,b=q=>{const e=$(q,M);return e&&box(e,o)};
     // words and pictures keep their ground clear
-    const keep=all('.src8 .copy8>*,.lift .planner,.isle8 .col,.isle8 .pic8,.shore8 h2,.shore8 li,.quay8 h2,.quay8 .btn,.quay8 .finder,.quay8 .boat,.quay8 .after,.pier8 .col,.berths li,.say8 h2,.say8 .quote,.news8 h2,.news8 .btn,.news8 li,.sea8 .wrap',M).map(e=>{const r=box(e,o);if(!ph&&e.matches('.pier8 .col'))r.b=b('.berths').b;if(e.matches('.berths li')){if(ph)r.l-=70;else if(r.x<b('.berths').x)r.r+=150;else r.l-=150}return r}).filter(r=>r.w);
+    const keep=all('.src8 .copy8>*,.plan8,.isle8 .col,.isle8 .pic8,.shore8 h2,.shore8 li,.quay8 h2,.quay8 .btn,.quay8 .finder,.quay8 .boat,.quay8 .after,.pier8 .col,.berths li,.say8 h2,.say8 .quote,.news8 h2,.news8 .btn,.news8 li,.sea8 .wrap',M).map(e=>{const r=box(e,o);if(!ph&&e.matches('.pier8 .col'))r.b=b('.berths').b;if(e.matches('.berths li')){if(ph)r.l-=70;else if(r.x<b('.berths').x)r.r+=150;else r.l-=150}return r}).filter(r=>r.w);
     const free=(x,z,w,h,m=12)=>{const l=x*U+W/2,y=z*U*K;return!keep.some(r=>l+w*U/2+m>r.l&&l-w*U/2-m<r.r&&y+w*U*K/2+m>r.t&&y-w*U*K/2-h*U*K-m<r.b)};
     const taken=[],set=(g,x,y,k,ry=0,w=6,h=6)=>{const p=[X(x),Z(y)];g.visible=true;g.position.set(p[0],0,p[1]);g.scale.setScalar(k);g.rotation.y=ry;taken.push([p[0],p[1],w*k]);g.userData.z=p[1]};
     for(const k in L)L[k].visible=false;we.g.visible=false;const B=K1.bridge,bp=pos(near(X(B.x),Z(B.y))[0]);br.g.position.set(bp.x,-.35,bp.z);br.g.scale.setScalar(B.s);br.g.rotation.y=Math.atan2(-bp.tz,bp.tx)+Math.PI/2;for(const q of[-21,-14,14,21])taken.push([bp.x+q*B.s,bp.z,4.5*B.s]);
     const f=clamp(W/1440,.62,1.2)*40/U;
     if(!ph){const h=b('.src8'),r1=b('.shore8 .r1'),r2=b('.shore8 .r2'),hd=b('.shore8 .band-head'),be=b('.berths'),pc=b('.pier8 .col'),vo=b('.say8 .voices'),vh=b('.say8 .band-head'),wr=b('.src8 .wrap'),R=wr.r-20,Lf=wr.l+20,w=R-Lf;
-      set(L.shard,Math.min(R+w*.01,W-90),h.t+h.h*.80,.235*f,0,7);set(L.gherkin,Lf+w*.475,h.t+h.h*.40,.20*f,0,5);set(L.parliament,Lf+w*.55,hd.b-6,.165*f,0,22);
+      const c8=b('.copy8');set(L.shard,c8.r-w*.03,h.b+70,.17*f,0,7);set(L.gherkin,c8.l+w*.05,h.b+50,.17*f,0,5);set(L.parliament,Lf+w*.55,hd.b-6,.165*f,0,22);
       set(we.g,R-w*.045,r2.t-4,.0*f+.17*f,-.5,15);set(L.pauls,be.r-be.w*.06,be.t+be.h*.27,.27*f,-.3,11);set(L.battersea,be.l+be.w*.06,be.t+be.h*.20,.19*f,.3,11);set(L.wharf,be.r-be.w*.05,be.t+be.h*.62,.22*f,-.2,11);set(L.dome,be.l+be.w*.13,be.b+66,.15*f,0,17);
-    }else{const h=b('.src8');set(L.shard,W*.90,h.b-h.h*.40,.17*f*1.4,0,7);set(L.gherkin,W*.1,h.b-h.h*.42,.15*f*1.4,0,5)}
+    }else{const a=b('.copy8').b,z=b('.plan8').t;set(L.shard,W*.90,lerp(a,z,.40),.17*f*1.4,0,7);set(L.gherkin,W*.1,lerp(a,z,.37),.15*f*1.4,0,5)}
     {const S=K1.sea,q=pos(near(X(W/2),Z(S.t+(ph?70:120)))[0]);set(L.barrier,W/2,S.t+(ph?70:120),W/U*(ph?.33:.27)/18.2,0,20);L.barrier.position.y=-.5;L.barrier.scale.y*=.8}
     // houses stand along the banks, with trees and lamps by the water
     const r=rng(17),houses=[],flats=[],trees=[],lamps=[],spots=[];const clear=(x,z,q)=>!taken.some(t=>(t[0]-x)**2+((t[1]-z)*.9)**2<(t[2]*.62+q)**2);const seaZ=Z(K1.sea.t+20);

@@ -115,7 +115,16 @@ def trail(p):
 def crumbs(p,h1): return '<nav class="crumbs" aria-label="Breadcrumb">'+'<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{E(n)}</a>' for n,u in trail(p))+'</nav>'
 import hashlib
 VER=lambda f: hashlib.md5(open(os.path.join(SITE,f),'rb').read().replace(b'\r\n',b'\n')).hexdigest()[:8]
+ALT=json.load(open(f'{HERE}/alt.json',encoding='utf8')); LAND=json.load(open(f'{HERE}/landmarks.json',encoding='utf8'))
+BROCHURE=UP+'2025/tlc-brand-brochure-2025-v5.pdf'
+def describe(b):
+    """Photo descriptions from alt.json. Photos in cards stay undescribed, because the link beside them already says where they lead."""
+    def f(m):
+        i=b.rfind('class="card',0,m.start()); t=ALT.get(html.unescape(m[1]).split('/')[-1])
+        return m[0] if not t or (i>-1 and '</li>' not in b[i:m.start()]) else m[0].replace('alt=""',f'alt="{E(t)}"')
+    return re.sub(r'<img (?=[^>]*alt="")[^>]*?src="([^"]+)"[^>]*>',f,b)
 def page(path,title,desc,body,ld=(),cur='',cls='',canon=None):
+    if path in BY and path!='/': body=describe(body)
     lds=list(ld)
     if path not in('/','/404','/review/') and path in BY: lds.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":LIVE+u} for i,(n,u) in enumerate(trail(path)+[(BY[path]['h1'],path)])]})
     s=''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False).replace('</','<\\/')+'</script>' for x in lds)
@@ -236,6 +245,10 @@ def t_home(p):
     return b,[BIZ]
 def pc(x): return dict(title=x['h1'],href=x['path'],img=thumb(x),text=short(x)[0],date=nice(x.get('date')))
 # ---------- 2 Hub ----------
+def landmarks():
+    # On the current site this text is repeated on 95 pages. Here it has one home, beside the river map.
+    li=''.join(f'<li class="card"><div class="ph"><img src="{x["img"]}" alt="" loading="lazy"></div><h3>{E(x["name"].replace(" Station Pier"," Station"))}</h3><p>{E(x["text"])}</p>'+(f'<p>{"<br>".join(f"<a href={chr(34)}{u}{chr(34)}>{E(BY[u][chr(104)+chr(49)])}</a>" for _,u in x["links"])}</p>' if x['links'] else '')+'</li>' for x in LAND)
+    return f'<section class="band" id="landmarks"><div class="wrap"><div class="band-head"><h2>What you will see from the river</h2></div><ul class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr))">{li}</ul></div></section>'
 def t_hub(p):
     g=block(p,'groups') or []; b=hero(p,'',f'<a class="btn" href="/contact/">Enquire</a>{YT(p)}')
     for x in g: x['id']=x.get('id') or re.sub(r'[^a-z0-9]+','-',x['title'].lower()).strip('-')
@@ -243,8 +256,8 @@ def t_hub(p):
     if len(named)>2: b+='<nav class="jump" aria-label="On this page"><div class="wrap">'+''.join(f'<a href="#{x["id"]}">{E(x["title"])}</a>' for x in named)+'</div></nav>'
     for x in blocks(p,'rich'):
         if strip(x): b+=f'<section class="band"><div class="wrap split"><div class="prose">{prose(x)}</div>{aside(False)}</div></section>'
-    if p['path']=='/fleet/': b+=f'<section class="band pale"><div class="wrap">{fleet()}<div class="band-head later"><h2>Compare the fleet</h2></div>{compare()}</div></section>'
-    if p['path']=='/pier-information/': b+=river(title='From Putney to the Thames Barrier',text='Select a pier for directions and the boats that can call there.',draw=True)
+    if p['path']=='/fleet/': b+=f'<section class="band pale"><div class="wrap">{fleet()}<div class="band-head later"><h2>Compare the fleet</h2></div>{compare()}<p style="margin-top:1.75rem"><a class="btn line" href="{BROCHURE}">Download the brochure (PDF)</a></p></div></section>'
+    if p['path']=='/pier-information/': b+=river(title='From Putney to the Thames Barrier',text='Select a pier for directions and the boats that can call there.',draw=True)+landmarks()
     seen=set()
     for n,x in enumerate(g):
         x['imgs']=sorted(x['imgs'],key=lambda u:u.split('/')[-1] in seen); seen|={u.split('/')[-1] for u in x['imgs'][:1]}   # no repeated lead photo
@@ -331,7 +344,7 @@ def t_contact(p):
     hid=''.join(f'<input type="hidden" name="{n}" data-label="{l}">' for n,l in(('enquiry_page','Page they enquired from'),('landing_page','First page of the visit'),('referrer','Came from'),('utm_source','Campaign source'),('utm_medium','Campaign medium'),('utm_campaign','Campaign name'),('utm_term','Campaign term'),('utm_content','Campaign content'),('gclid','Google Ads click ID')))
     fd=lambda n,l,t,a: f'<div class="half"><label for="{n}">{l}</label><input id="{n}" name="{n}" type="{t}" autocomplete="{a}" required></div>'
     form=f'<form class="form" id="enquiry"><div class="trio"><div><label for="EventType">Occasion</label><select id="EventType" name="EventType" data-from="occasion"><option value="">Choose an occasion</option>{"".join(f"<option>{E(o)}</option>" for o in OCC)}</select></div><div><label for="EventDate">Preferred date</label><input id="EventDate" name="EventDate" type="date" data-from="date"></div><div><label for="GuestNumbers">Guests</label><input id="GuestNumbers" name="GuestNumbers" type="number" inputmode="numeric" min="1" data-from="guests"></div></div>{fd("FirstName","First name","text","given-name")}{fd("LastName","Last name","text","family-name")}{fd("PhoneNumber","Phone number","tel","tel")}{fd("Email","Email","email","email")}<div><label for="Comments">Tell us about your event</label><textarea id="Comments" name="Comments" rows="6" required></textarea></div>{hid}<div><p class="hint">Occasion, date and guests are optional.</p><button class="btn">Send enquiry</button></div></form><div class="sent" id="sent" tabindex="-1" hidden><h2>Enquiry form complete</h2><p>This is a preview, so nothing was sent. On the live site this enquiry goes to the TLC sales team with the source details below.</p><dl></dl></div>'
-    body=f'<section class="band"><div class="wrap split"><div><div class="prose">{r[0]}</div><div class="formbox">{form}</div></div><div class="aside"><div class="prose">{"".join(r[1:])}</div></div></div></section>'
+    body=f'<section class="band"><div class="wrap split"><div><div class="prose">{r[0]}</div><div class="formbox">{form}</div></div><div class="aside"><div class="prose">{"".join(r[1:])}</div><p style="margin-top:1.5rem"><a class="btn line" href="{BROCHURE}">Download the brochure (PDF)</a></p></div></div></section>'
     return hero(p)+body,[BIZ]
 F=dict(home=t_home,hub=t_hub,service=t_service,boat=t_boat,general=t_general,newslist=t_newslist,post=t_post,contact=t_contact)
 if __name__=='__main__':

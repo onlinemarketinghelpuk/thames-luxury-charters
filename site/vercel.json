@@ -245,6 +245,11 @@
    "source": "/why-tlc/",
    "destination": "/about-tlc/",
    "statusCode": 301
+  },
+  {
+   "source": "/brochure.pdf",
+   "destination": "https://www.thamesluxurycharters.co.uk/assets/Uploads/2025/tlc-brand-brochure-2025-v5.pdf",
+   "statusCode": 302
   }
  ],
  "headers": [

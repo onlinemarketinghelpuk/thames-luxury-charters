@@ -3,7 +3,7 @@ import os,re,json,collections,html
 from urllib.parse import urljoin,unquote
 from bs4 import BeautifulSoup as B
 H=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(H,'..','site'); D=json.load(open(f'{H}/content.json',encoding='utf8')); V=json.load(open(f'{S}/vercel.json'))
-R={r['source']:r['destination'] for r in V['redirects']}
+R={r['source']:r['destination'] for r in V['redirects'] if r['destination'].startswith('/')}
 bad=collections.Counter();h1=[];n=0;miss=[];ext=set();disk=collections.Counter();titles=collections.Counter()
 W=lambda s: collections.Counter(re.findall(r"[a-z0-9£']+",html.unescape(s).lower().replace('’',"'")))
 def words(v):
