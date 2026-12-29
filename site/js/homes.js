@@ -84,37 +84,39 @@
   if(show){var pick=function(li){var u=new URL(li.dataset.pic,location.href).href;all('.quay3 li').forEach(function(l){l.classList.toggle('on',l===li)});if(show.dataset.u===u)return;show.dataset.u=u;var n=new Image();n.onload=function(){if(show.dataset.u!==u)return;var o=show.cloneNode();show.after(o);show.removeAttribute('srcset');show.src=u;setTimeout(function(){o.style.opacity=0;setTimeout(function(){o.remove()},calm?0:420)},20)};n.src=u};
     all('.quay3 li').forEach(function(l){l.addEventListener('pointerenter',function(){pick(l)});l.addEventListener('focusin',function(){pick(l)})})}
 
-  /* Home 4: the panorama. Nine views stand around the visitor and turn slowly. Drag or swipe to turn them */
-  var pan=$('.pano4');
-  if(pan&&real&&!calm){
-    var views=all('.lens4>.ph',pan),turn=0,push=0,held=null,far4=0,seen4=true,was=0,tick4=0,wide4=innerWidth,
-      set4=function(){views.forEach(function(v,i){var a=((i-4)*24+turn+108)%216;a=(a<0?a+216:a)-108;v.style.setProperty('--a',a.toFixed(3)+'deg');v.style.visibility=Math.abs(a)>66?'hidden':''})},
-      go4=function(t){tick4=0;var d=Math.min(50,t-(was||t))/1000;was=t;if(!held){turn+=(halted?0:-2.4*d)+push*d;push*=Math.pow(.04,d);if(Math.abs(push)<.05)push=0}set4();if(seen4&&!document.hidden&&(!halted||push||held))tick4=requestAnimationFrame(go4)},
-      wake4=function(){if(!tick4){was=0;tick4=requestAnimationFrame(go4)}};
-    pan.addEventListener('pointerdown',function(e){if(e.button)return;held={x:e.clientX,t:e.timeStamp};far4=0;push=0;wide4=innerWidth;wake4()});
-    addEventListener('pointermove',function(e){if(!held)return;var dx=e.clientX-held.x,dt=Math.max(8,e.timeStamp-held.t),k=innerWidth>992?72/wide4:42/wide4;far4+=Math.abs(dx);if(far4>6)pan.classList.add('held');turn+=dx*k;push=clamp(dx*k/dt*1000,-90,90);held={x:e.clientX,t:e.timeStamp}});
-    var drop4=function(){if(held){held=null;pan.classList.remove('held');wake4()}};addEventListener('pointerup',drop4);addEventListener('pointercancel',drop4);
-    pan.addEventListener('dragstart',function(e){e.preventDefault()});pan.addEventListener('click',function(e){if(far4>6){e.preventDefault();far4=0}},true);
-    films.push(wake4);document.addEventListener('visibilitychange',wake4);
-    if(window.IntersectionObserver)new IntersectionObserver(function(e){seen4=e[e.length-1].isIntersecting;if(seen4)wake4()}).observe(pan);wake4();
+  /* Home 4: the scroll flies through TLC's photos, which float at different depths, and ends in a film that fills the screen */
+  var fly4=$('.fly4');
+  if(fly4&&real&&!calm){
+    var deep4=$('.deep4',fly4),fl4=all('.fl4',deep4).map(function(e){return{e:e,z:+e.dataset.z,far:e.classList.contains('in4')?[1000,420]:[3500,1500]}}),goal4=$('.arrive4',deep4),mid4=$('.mid4',fly4),over4=$('.over4',fly4),mx=0,my=0,lx=0,ly=0,lean4=0,END4=3700,
+      fade4=function(e,o){e.style.opacity=o.toFixed(3);e.style.visibility=o<.01?'hidden':'visible'},
+      draw4=function(){var r=fly4.getBoundingClientRect();if(r.bottom<-50)return;var p=clamp((78-r.top)/(r.height-innerHeight),0,1),t=clamp(p/.74,0,1),cam=END4*(1-Math.pow(1-t,1.35)),calm4=1-t;
+        deep4.style.transform='rotateX('+(ly*-3.2*calm4).toFixed(3)+'deg) rotateY('+(lx*4.5*calm4).toFixed(3)+'deg) translateZ('+cam.toFixed(1)+'px)';
+        fl4.forEach(function(f){var d=f.z+cam;fade4(f.e,clamp((d+f.far[0])/f.far[1],0,1)*clamp((530-d)/280,0,1))});
+        fade4(goal4,clamp((cam-END4+2000)/350,0,1));fade4(mid4,1-clamp((p-.015)/.055,0,1));mid4.style.transform='scale('+(1+p*1.5).toFixed(3)+')';fade4(over4,clamp((p-.72)/.08,0,1));over4.style.transform='translateY('+(40*(1-clamp((p-.72)/.1,0,1))).toFixed(1)+'px)'},
+      ease4=function(){lean4=0;lx+=(mx-lx)*.07;ly+=(my-ly)*.07;draw4();if(Math.abs(mx-lx)+Math.abs(my-ly)>.004&&!halted)lean4=requestAnimationFrame(ease4)};
+    onFrame(draw4);if(matchMedia('(hover:hover)').matches)fly4.addEventListener('pointermove',function(e){if(halted)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(!lean4)lean4=requestAnimationFrame(ease4)});
   }
 
-  /* Home 4: a landmark on the river opens its story below */
-  var see=$('.see4');
-  if(see){
-    var tales=all('li',see),marks=all('.run4 a'),now4=-1,strip4=$('.flow4'),
-      tale=function(n,move){n=(n+tales.length)%tales.length;if(n===now4)return;now4=n;tales.forEach(function(l,i){l.classList.toggle('on',i===n)});marks.forEach(function(m,i){if(i===n)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});if(move&&strip4.scrollWidth>strip4.clientWidth)strip4.scrollTo({left:marks[n].parentNode.offsetLeft-innerWidth/2,behavior:calm?'instant':'smooth'})};
-    see.classList.add('one');see.setAttribute('aria-live','polite');marks.forEach(function(m,i){m.addEventListener('click',function(e){e.preventDefault();tale(i,true)})});
-    all('.river4 .spin button').forEach(function(b){b.parentNode.hidden=false;b.addEventListener('click',function(){tale(now4+ +b.dataset.d,true)})});
-    tale(5);if(strip4.scrollWidth>strip4.clientWidth)strip4.scrollLeft=marks[5].parentNode.offsetLeft-innerWidth/2;
+  /* Home 4: each event card settles under the next one */
+  var pile4=$('.pile4 ul');
+  if(pile4&&!calm){
+    var cards4=all('li',pile4),tops4=function(i){var y=pile4.getBoundingClientRect().top+scrollY;for(var k=0;k<i;k++)y+=cards4[k].offsetHeight+parseFloat(getComputedStyle(cards4[k]).marginBottom)+20;return y},
+      sink4=onFrame(function(){if(innerWidth<992){cards4.forEach(function(c){c.style.transform=''});return}cards4.forEach(function(c,i){var n=cards4[i+1];if(!n)return;var a=c.getBoundingClientRect(),q=clamp(1-(n.getBoundingClientRect().top-a.top-18)/c.offsetHeight,0,1);c.style.transform='scale('+(1-.05*q).toFixed(4)+')'})});
+    cards4.forEach(function(c,i){c.addEventListener('focusin',function(e){if(innerWidth<992||!e.target.matches(':focus-visible'))return;scrollTo({top:tops4(i)-parseFloat(getComputedStyle(c).top),behavior:'instant'});sink4()})});
   }
 
-  /* Home 4: the three boats take turns at the front of the stage */
-  var st4=$('.stage4 ul');
-  if(st4){
-    var crew=all('li',st4),bar4=document.createElement('div'),front=function(n){crew.forEach(function(l,i){l.dataset.s=(i-n+3)%3;bar4.children[i].setAttribute('aria-pressed',i===n)})};
-    bar4.className='pick4';crew.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.textContent=$('h3',l).textContent;b.addEventListener('click',function(){front(i)});bar4.append(b);$('.ph',l).addEventListener('click',function(){front(i)})});
-    st4.classList.add('turn');$('.stage4 h2').after(bar4);front(0);
+  /* Home 4: the film beside the boats changes to the boat being read */
+  var dock4=$('.dock4');
+  if(dock4){
+    var reels4=all('.reel4 .ph',dock4),names4=all('li',dock4),boat4=-1;dock4.classList.add('live');
+    onFrame(function(){var m=innerWidth<992?innerHeight*.72:innerHeight*.55,n=0;names4.forEach(function(l,i){if(l.getBoundingClientRect().top<m)n=i});if(n===boat4)return;reels4.forEach(function(r,i){r.classList.toggle('was',i===boat4);r.classList.toggle('on',i===n)});boat4=n});
+  }
+
+  /* Home 4: ten landmarks, one open at a time */
+  var fan4=$('.fan4 .tales');
+  if(fan4){
+    var folds=all('li',fan4),unfold=function(n){folds.forEach(function(l,i){l.classList.toggle('on',i===n)})};fan4.classList.add('live');
+    folds.forEach(function(l,i){var b=document.createElement('button'),s=document.createElement('span');b.type='button';b.className='open4';s.textContent=$('h3',l).textContent;b.append(s);b.addEventListener('click',function(){unfold(i);var a=$('.go a',l)||$('h3',l);if(a.tagName==='H3')a.tabIndex=-1;a.focus({preventScroll:true})});l.append(b)});unfold(5);
   }
 
   /* rows of cards that slide sideways: the arrows move one card */
