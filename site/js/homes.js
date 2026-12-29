@@ -6,6 +6,14 @@
   function start(v){if(!v.src){v.src=v.dataset.src;if(+v.dataset.start)v.addEventListener('loadedmetadata',function(){v.currentTime=+v.dataset.start},{once:true})}var p=v.play();if(p)p.catch(function(){})}
   function onFrame(fn){var q=false,run=function(){q=false;fn()};var ask=function(){if(!q){q=true;requestAnimationFrame(run)}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);ask();return ask}
 
+  /* Home 2: its sections sit inside the voyage, where site.js does not look for a banner, so the back-to-top arrow is set up here */
+  var up=$('.to-top'),first=$('.v-hero');
+  if(up&&first&&!$('main > section')){
+    up.addEventListener('click',function(){scrollTo(0,0)});
+    onFrame(function(){up.hidden=first.getBoundingClientRect().bottom>$('.top').getBoundingClientRect().bottom;if(up.hidden)return;
+      var r=up.getBoundingClientRect(),y=r.top+r.height/2;up.classList.toggle('away',[r.left,r.left+r.width/2].some(function(x){return document.elementsFromPoint(x,y).some(function(e){return e.closest('form')})}))});
+  }
+
   /* background films: load after the photo, play only on screen, can always be paused */
   all('.clip').forEach(function(c){
     var v=$('video',c),b=$('.clip-btn',c);if(!v)return;

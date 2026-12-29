@@ -4,7 +4,7 @@ const id=Object.keys(HOME).find(k=>document.body.classList.contains(k));
 const start=n=>{if(!ready()){if(n<3)setTimeout(start,1500*(n+1),n+1);return}
   document.documentElement.classList.add('on3d');if(!calm)document.documentElement.classList.add('fx');
   const b=document.createElement('button');b.type='button';b.className='pause3d';b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="m7 4 13 8-13 8z"/><path class="pa" d="M8 5v14M16 5v14"/></svg>';
-  const set=()=>{b.classList.toggle('on',!isPaused());b.setAttribute('aria-label',(isPaused()?'Play':'Pause')+' the 3D motion')};b.addEventListener('click',()=>{setPaused(!isPaused());set()});set();if(!calm)document.body.append(b);
+  const set=()=>{b.classList.toggle('on',!isPaused());b.setAttribute('aria-label',(isPaused()?'Play':'Pause')+' the 3D motion')};b.addEventListener('click',()=>{setPaused(!isPaused());set()});set();if(!calm)document.body.append(b);{const f=document.querySelector('.foot');f&&new IntersectionObserver(e=>b.classList.toggle('away',e[e.length-1].isIntersecting),{rootMargin:'0px 0px -40% 0px'}).observe(f)}
   HOME[id]();kick();window.tlc3d=stats;
   // photographs that turn and fold must be ready before they come into view
   setTimeout(()=>document.querySelectorAll('main img[loading=lazy]').forEach(i=>{i.fetchPriority='low';i.loading='eager'}),900)};

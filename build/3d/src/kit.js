@@ -115,13 +115,14 @@ export function label(text,o={}){   // words painted on a surface
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const h=o.h||.3,m=new T.Mesh(new T.PlaneGeometry(h*w/96,h),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));return m}
 
 // ---- one renderer for the whole page. Each scene has its own canvas in the page and is only drawn while it is on screen
-const views=[];let R,buf,quality=1,paused=calm,time=0,last=0,slow=0,fast=0,raf=0;
+const views=[];let R,buf,lost=false,quality=1,paused=calm,time=0,last=0,slow=0,fast=0,raf=0;
 export const pointer={x:0,y:0};addEventListener('pointermove',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=e.clientY/innerHeight*2-1},{passive:true});
 export function ready(){
   if(R)return R;
   try{R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:false})}catch(e){return null}
   R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.CustomToneMapping;R.toneMappingExposure=1;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.setClearColor(0,0);R.setPixelRatio(1);buf=R.domElement;
-  buf.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.remove('on3d')});return R}
+  // if the computer takes the 3D away, the page goes back to its plain layout
+  buf.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.documentElement.classList.remove('on3d');all('main [style]').forEach(n=>['transform','visibility','opacity'].forEach(k=>n.style.removeProperty(k)));$('.pause3d')?.remove()});return R}
 // v: {el, make(ctx) -> {scene,camera,frame(state)}, tall}. progress runs 0 to 1 while the element's track passes the screen
 export function view(el,make,o={}){
   const box=$('[data-3d]',el)||el,cv=o.direct?buf:document.createElement('canvas');cv.className='c3';cv.setAttribute('aria-hidden','true');box.prepend(cv);
@@ -133,7 +134,7 @@ export const setPaused=b=>{paused=b;kick()},isPaused=()=>paused;
 addEventListener('scroll',kick,{passive:true});document.addEventListener('visibilitychange',()=>{last=0;kick()});
 export function progress(v){const r=(v.o.own&&slim()?v.box:v.el).getBoundingClientRect(),room=r.height-innerHeight;return room>40&&!v.o.through?clamp(-r.top/room):clamp((innerHeight-r.top)/(innerHeight+r.height))}
 function loop(now){
-  raf=0;if(document.hidden||!R)return;const dt=last?Math.min(.05,(now-last)/1000):.016,gap=now-last;last=now;if(!paused)time+=dt;let live=false,drew=0;
+  raf=0;if(document.hidden||!R||lost)return;const dt=last?Math.min(.05,(now-last)/1000):.016,gap=now-last;last=now;if(!paused)time+=dt;let live=false,drew=0;
   for(const v of views){if(!v.on)continue;
     if(!v.s){v.s=v.make(v);v.size=true}
     const dpr=Math.min(devicePixelRatio||1,slim()?1.6:1.5)*quality*(v.o.res||1);

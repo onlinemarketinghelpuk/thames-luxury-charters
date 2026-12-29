@@ -1,6 +1,6 @@
 """Home page designs 2 to 8, and the page that shows all eight. Home 1 is the normal home page and is not touched here.
 Every design carries the same text, links and enquiry fields as Home 1. Layout lives in css/homes.css, behaviour in js/homes.js."""
-import os,re,json,math,shutil
+import os,re,json,math,shutil,footers
 NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Bridge leaves, with the enquiry bar just below it.','A classic start that shows a little of everything.'),
 (2,'River voyage','/home-2/','A 3D London built along the real course of the Thames. Scrolling sails the Dixie Queen from Putney by day to the Thames Barrier at night.','Telling the story of an event on the river.'),
 (3,'Model fleet','/home-3/','The three boats as 3D models at sunset. Move the guest slider and the boats that fit light up and come forward. Decks lift apart, and a river table shows the piers.','Visitors who first ask which boat fits their numbers.'),
@@ -8,7 +8,7 @@ NAMES=[(1,'Film and booking bar','/','The fleet film opens behind the Tower Brid
 (5,'Your guests','/home-5/','Visitors complete one sentence and a 3D party fills with exactly that many guests. Crowds form the numbers 620, 235 and 90, and the piers sit on a departure board.','Getting enquiries quickly, especially from adverts.'),
 (6,'Porthole','/home-6/','The film plays inside a brass porthole that opens to fill the screen. Dark throughout, with occasions on a 3D carousel.','Evening events, and the strongest first impression.'),
 (7,'Waterline','/home-7/','The classic order of Home 1, seen from the surface of the river: sky and city above, the hull and the deep below. The headline changes colour where the water crosses it, and each boat floats in its own block of river.','A fresh, daylight look that keeps a familiar layout.'),
-(8,'Headline on the river','/home-8/','The classic order of Home 1 at blue hour. The headline is built from solid letters standing in the Thames, and a boat sails between the lines. A champagne tower fills and each boat sits under a glass dome.','Evening events and a bold, modern first screen.')]
+(8,'London in a glass','/home-8/','The classic order of Home 1, opened with a toast: Tower Bridge and the Elizabethan stand in a champagne glass at sunset, with the enquiry card beside it. A champagne tower fills and each boat sits under a glass dome.','Celebrations and corporate hospitality.')]
 def build(g):
     fleet=g['fleet']; UP,VID,_F,BY,E,ic,block,POSTS,pc,cards,planner,river,compare,SPEC,BOATBIG,SITE,HERE,RP,PIERS,OCC,BIZ,page,cta,TELH,TEL,strip,XY=(g[k] for k in 'UP VID _F BY E ic block POSTS pc cards planner river compare SPEC BOATBIG SITE HERE RP PIERS OCC BIZ page cta TELH TEL strip XY'.split())
     p=BY['/']; x=re.sub(r'<p><img[^>]*river-blue[^>]*></p>','',block(p,'rich')); m=re.match(r'\s*<h2>(.*?)</h2>(.*)',x,re.S); IH,IT=m[1],m[2]
@@ -122,8 +122,8 @@ def build(g):
 {tiles("tide")}{fl("","blocks")}{CHART}
 <section class="band pale sea7" data-scene7="sea"><div class="wrap"><div class="band-head"><h2>What our guests say</h2></div>{voices}</div><div class="g3" data-3d></div></section>
 {news("surface")}{closing(False).replace('<section class="cta" id="enquire">','<section class="cta above7" id="enquire" data-scene7="above"><div class="g3" data-3d></div>')}'''
-    b8=f'''<section class="words" data-scene8="hero" data-words="{E(ONE)}|{E(TWO)}"><div class="panel8"><div class="g3" data-3d></div><div class="flat">{im(SUNSET,"The Dixie Queen at Tower Bridge at sunset",False)}</div><div class="wrap"><h1>{H1}</h1><div class="foot8"><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></div></section>
-{BAR}<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pour" data-scene8="tower"><div class="g3" data-3d></div><div class="ph flat">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div></div></div></section>
+    b8=f'''<section class="toast"><div class="panel8" data-scene8="hero"><div class="g3" data-3d></div><div class="flat">{im(SUNSET,"The Dixie Queen at Tower Bridge at sunset",False)}</div><div class="wrap"><div class="copy8"><h1>{H1}</h1><p>{SUB}</p><div class="acts">{WATCH()}</div></div></div></div><div class="wrap card8">{planner()}</div></section>
+<section class="band"><div class="wrap duo"><div><h2>{IH}</h2><div class="prose">{IT}</div></div><div class="pour" data-scene8="tower"><div class="g3" data-3d></div><div class="ph flat">{im(DINING,"Tables laid for fine dining aboard the Elizabethan")}</div></div></div></section>
 {tiles("deep8")}{fl("","domes")}
 <section class="lit" data-scene8="lit"><div class="wrap"><div class="river-head"><h2>Choose where you board</h2><p>{PIERT}</p></div></div><div class="stage8"><div class="g3" data-3d></div><ul class="pier-dots">{dots8}</ul></div><div class="wrap">{chips}</div></section>
 <section class="band pale say8" data-scene8="marks"><div class="wrap"><div class="g3" data-3d></div><div class="band-head"><h2>What our guests say</h2></div>{voices}</div></section>
@@ -135,6 +135,7 @@ def build(g):
         h=h.replace('</head>',f'<link rel="stylesheet" href="../css/homes.css?v={ver("css/homes.css")}"></head>',1).replace('</body>',f'<script src="../js/homes.js?v={ver("js/homes.js")}" data-scenes="{ver("js/scenes.js")}" defer></script></body>',1)
         if n:
             pk='<nav class="preview picks" aria-label="Home page designs"><a href="../homes/">All<span> designs</span></a>'+''.join(f'<a href="{".."+u}"{" aria-current=page" if i==n else ""} aria-label="Home {i}, {t}">{i}</a>' for i,t,u,*_ in NAMES)+'</nav>'
+            h=footers.build(n,h,im(BRIDGE))
             h,k=re.subn(r'<span class="preview">.*?</span>',lambda _:pk,h,count=1); assert k==1
         open(fn,'w',encoding='utf8',newline='\n').write(h)
     for (n,t,u,*_),b in zip(NAMES[1:],(b2,b3,b4,b5,b6,b7,b8)):

@@ -58,9 +58,10 @@ Each has one 3D idea that runs through every section. Same text, links and enqui
 | Home 4, Pop-up book | Paper that pops up, folds, turns and tears; a toy theatre for the fleet; lined envelopes | Dawn sky, cream paper, claret, night |
 | Home 5, Your guests | One small figure for every guest typed; crowds form 620, 235 and 90 | Blush, claret, apricot |
 | Home 7, Waterline | The classic order of Home 1 seen from the surface of the river. The headline changes colour where the water crosses it; each boat floats in its own block of river; the map is a layered depth chart | Floating white header, morning sky, river blue, night |
-| Home 8, Headline on the river | The classic order of Home 1 at blue hour. Words are solid ivory and brass letters traced from the display font in `brand.css`; champagne tower, glass domes, river of light | White header, inset rounded banner, navy, ivory, brass |
+| Home 8, London in a glass | The classic order of Home 1, opened with a toast: Tower Bridge and the Elizabethan in a champagne glass, the enquiry form as a card beside it. Champagne tower, glass domes, river of light, closing line as floating letters | Claret, apricot, champagne gold, ivory, white header |
 
 - Boats are modelled from TLC's own photographs and keep their real relative sizes.
-- Words are always real page text, never part of a picture. Home 8 also draws two headings as solid letters; the real headings stay in the page for search engines and screen readers.
+- Each design has its own footer with the same text and links (`build/footers.py`): 2 river line with piers, 3 brass plates on walnut, 4 folded leaflet, 5 invitation, 6 porthole, 7 layers of water, 8 champagne. Home 1 and all other pages keep the normal footer.
+- Words are always real page text, never part of a picture. Home 8 also draws its closing heading as solid letters; the real heading stays in the page for search engines and screen readers.
 - Every moving scene stops with the pause button. Reduced motion shows still scenes.
 - Scenes lower their resolution by themselves when a computer is slow.
