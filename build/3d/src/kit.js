@@ -33,12 +33,12 @@ export class Bag{
 }
 export const place=(x=0,y=0,z=0,ry=0,s=1)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(0,ry,0)),new T.Vector3(s,s,s));
 // painted surface: vertex colours, plus warm light wherever a part has glow
-export function paint(o={}){
+export function paint(o={}){   // o.grain: the fine tooth of cartridge paper
   const u={uGlow:{value:o.night||0},uLift:{value:o.lift||0}},m=new T.MeshStandardMaterial({vertexColors:true,roughness:o.rough??.58,metalness:o.metal||0,side:o.side||T.FrontSide,transparent:!!o.transparent});m.u=u;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float glow;varying float vG;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=glow;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vG;uniform float uGlow,uLift;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.66,.3)*vG*uGlow+diffuseColor.rgb*uLift;')};
-  return m}
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float glow;varying float vG;varying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=glow;vO=position;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vG;varying vec3 vO;uniform float uGlow,uLift;float gH(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float gN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gH(i),gH(i+vec2(1,0)),f.x),mix(gH(i+vec2(0,1)),gH(i+vec2(1,1)),f.x),f.y);}').replace('#include <color_fragment>','#include <color_fragment>\n'+(o.grain?'{vec2 q=vO.xy+vO.zz*.37;float n=gN(q*vec2(13.,41.))*.5+gN(q*vec2(47.,29.))*.5;diffuseColor.rgb*=1.+(n-.5)*'+o.grain.toFixed(3)+';}':'')).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.66,.3)*vG*uGlow+diffuseColor.rgb*uLift;')};
+  m.customProgramCacheKey=()=>'p'+(o.grain||0);return m}
 export const setNight=(m,v)=>{m.u.uGlow.value=v};
 
 // soft, even studio light for metal, glass and paint
@@ -47,6 +47,9 @@ export function light(scene,o={}){
   if(o.shadow){d.castShadow=true;const s=o.shadow;d.shadow.mapSize.set(o.map||1024,o.map||1024);Object.assign(d.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:.5,far:s*6});d.shadow.bias=-.0004;d.shadow.normalBias=.03;d.shadow.radius=o.soft||4}
   scene.add(h,d,d.target);return{h,d}}
 
+// a sky painted behind everything: [[position from the top, colour], ...]
+export const backdrop=st=>{const c=document.createElement('canvas');c.width=4;c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);for(const[a,b]of st)g.addColorStop(a,b);x.fillStyle=g;x.fillRect(0,0,4,512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+export const glowSprite=(col,size,op=1)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(255,255,255,.75)');g.addColorStop(.4,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),color:col,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,fog:false}));m.scale.setScalar(size);return m};
 // river water: moving ripples, sky colour, sun glitter and a real, broken reflection of what stands on it
 export function water(w,d,o={}){
   const rt=new T.WebGLRenderTarget(512,512,{samples:0,type:T.HalfFloatType}),mc=new T.PerspectiveCamera,tm=new T.Matrix4;

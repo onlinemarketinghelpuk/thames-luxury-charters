@@ -15,7 +15,7 @@ const mats=[];const P=o=>{const m=paint(o);mats.push(m);return m};
 const marks=[];   // keep ordinary buildings off the landmarks
 const put=(x,z,r)=>marks.push([x,z,r]);
 
-function towerBridge(g,mat){
+export function towerBridge(g,mat){
   const u=uAt(-.0755,51.5055),p=point(u),t=dir(u),ry=Math.atan2(-t.z,t.x)+Math.PI/2,b=new Bag,st='#d8cbb4',rf='#5b6f8c',te='#6fb3cf',wh='#f4f3ee';
   for(const s of[1,-1]){const X=s*7.6;
     b.box(5.4,3.2,7.4,[X,1.2,0],'#b9ab95').box(4,12.4,4.4,[X,8.6,0],st);
@@ -33,14 +33,14 @@ function towerBridge(g,mat){
   const o=new T.Group;o.add(b.mesh(mat,false));const leaf=[1,-1].map(s=>{const l=new Bag;l.box(5.7,.45,4,[-s*2.85,0,0],te).box(5.7,.14,3.4,[-s*2.85,.28,0],'#8d8896');for(const z of[1.95,-1.95]){l.box(5.7,.5,.1,[-s*2.85,.55,z],wh);for(let i=0;i<5;i++)l.box(.1,.5,.14,[-s*(.6+i*1.1),.55,z],te)}const m=l.mesh(mat,false);m.position.set(s*5.7,4,0);m.userData.s=s;o.add(m);return m});
   o.position.set(p.x,0,p.z);o.rotation.y=ry;g.add(o);put(p.x,p.z,30);
   return{u,open:k=>leaf.forEach(m=>m.rotation.z=-m.userData.s*k*1.32),group:o}}
-function eye(g,mat){
+export function eye(g,mat){
   const u=uAt(-.1205,51.5035),s=beside(u,1,-1.5),o=new T.Group,w=new T.Group,b=new Bag,f=new Bag,R=13,n=32;
   b.geo(new T.TorusGeometry(R,.17,6,96),C.white).geo(new T.TorusGeometry(R-1.1,.12,5,96),C.white,{at:[0,0,.55]}).geo(new T.TorusGeometry(R-1.1,.12,5,96),C.white,{at:[0,0,-.55]});
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2,c=Math.cos(a),q=Math.sin(a);b.rod([0,0,i%2?.5:-.5],[c*(R-1.1),q*(R-1.1),i%2?.55:-.55],.025,'#e6e9f2',{seg:3});b.rod([c*R,q*R,0],[c*(R-1.1),q*(R-1.1),.55],.06,C.white,{seg:3}).rod([c*R,q*R,0],[c*(R-1.1),q*(R-1.1),-.55],.06,C.white,{seg:3});b.geo(new T.SphereGeometry(.62,10,7),'#9fc4e8',{at:[c*(R+.85),q*(R+.85),0],s:[1,.72,.72],r:[0,0,0],glow:.75})}
   b.cyl(.55,.55,2.6,[0,0,0],C.white,{r:[Math.PI/2,0,0]});
   f.rod([0,R+3.2,0],[-6.4,0,-7],.36,C.white,{seg:8}).rod([0,R+3.2,0],[6.4,0,-7],.36,C.white,{seg:8}).cyl(.4,.4,3,[0,R+3.2,-1],C.white,{r:[Math.PI/2,0,0]}).box(17,1.1,2.4,[0,.9,1],'#cfd3de').box(9,1.6,3,[0,1.4,-8],'#cfd3de');
   w.add(b.mesh(mat,false));w.position.y=R+3.2;o.add(w,f.mesh(mat,false));o.position.set(s.x,0,s.z);o.rotation.y=s.ry+Math.PI;g.add(o);put(s.x,s.z,17);return{u,wheel:w,group:o,R:R+.85,n}}
-function westminster(g,mat){
+export function westminster(g,mat){
   const u=uAt(-.1240,51.4995),s=beside(u,-1,5),b=new Bag,st='#dcc79c',dk='#b79d6d';
   b.box(24,5,6,[-14,3.2,0],st).box(24,.4,6.4,[-14,5.8,0],dk);for(let i=0;i<22;i++)for(const z of[3.05,-3.05]){b.box(.24,6.6,.24,[-25.5+i*1.1,4,z],dk);b.cyl(.01,.2,.9,[-25.5+i*1.1,7.6,z],dk,{seg:4});for(const y of[2.4,4.4])b.box(.5,1.2,.08,[-25+i*1.1,y,z],'#57506a',{glow:.8})}
   b.box(5,15,5,[-27.6,8,-1.5],st);for(const a of[1,-1])for(const c of[1,-1])b.cyl(.5,.5,17,[-27.6+a*2.4,8.6,-1.5+c*2.4],dk,{seg:6}).cyl(.01,.6,1.8,[-27.6+a*2.4,18,-1.5+c*2.4],'#6d6a72',{seg:6});b.cyl(.06,.06,4,[-27.6,17.5,-1.5],C.white);
