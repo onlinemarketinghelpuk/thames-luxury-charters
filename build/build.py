@@ -356,4 +356,4 @@ if __name__=='__main__':
         if p['tpl']!='contact': b+=cta(p)
         page(p['path'],p['title'],short(p)[0],b,ld)
     import review; review.build(globals())
-    import homes; homes.build(globals())   # home page designs 2 to 8
+    import homes; homes.build(globals())   # home page designs 2 to 9
