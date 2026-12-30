@@ -16,7 +16,7 @@ def build(n,h):
         x=f'<div class="wrap">{brand}<div class="f-line"><svg class="f-river" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="{d}"/></svg>{BOAT}{cols(5)}</div>{base}</div>'
     # 3 to 9 keep the classic footer: logo, contact, link columns, closing line. Colours and shapes come from each page's own header and sections
     elif n==3: x=f'<div class="wrap"><div class="f-top">{brand}{talk}</div>{cols(4)}{base}</div>'
-    elif n==4: x=f'<div class="wrap">{brand}{cols(5)}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
+    elif n==4: x=f'<div class="wrap"><div class="f-top">{brand}{talk}</div>{cols(4)}{base}</div>'
     elif n==5: x=f'<div class="wrap"><div class="f-grid"><div>{brand}</div>{cols(4)}</div>{talk}</div><div class="f-bar"><div class="wrap">{base}</div></div>'
     elif n==6: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     elif n==7: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'

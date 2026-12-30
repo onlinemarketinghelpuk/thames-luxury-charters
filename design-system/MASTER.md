@@ -48,15 +48,16 @@ Body text on white 13.2:1, on Tide pale 11.7:1, button text 7.1:1.
 - Motion: banners move, the river draws once on load, photos ease on hover. All of it stops with reduced motion. Legal pages stay still.
 - Colour never carries meaning alone: the guest finder also says "Holds up to 90 guests".
 
-## Home page designs 2 to 5, 7 and 8
-Each has one 3D idea that runs through every section. Same text, links and enquiry fields as Home 1.
+## Home page designs 2 to 8
+Same text, links and enquiry fields as Home 1. Homes 2 to 5 use only TLC's own films and photographs. Homes 6 to 8 have 3D scenes.
 
 | Design | Idea | Main colours |
 |---|---|---|
-| Home 2, River voyage | One journey through a 3D London, day to night | Sky, sunset, night |
-| Home 3, Model fleet | The boats as models at sunset: boats that fit light up, lifting decks, line drawings, walnut river table with brass landmarks, enamel nameplates | White header, sunset over night, walnut, brass |
-| Home 4, Pop-up book | Paper that pops up, folds, turns and tears; a toy theatre for the fleet; lined envelopes | Dawn sky, cream paper, claret, night |
-| Home 5, Your guests | One small figure for every guest typed; crowds form 620, 235 and 90 | Blush, claret, apricot |
+| Home 2, London from the air | Aerial photo that fades into a film of the boats on the river, afternoon to night, then a flight over a map of the real Thames with a photo standing at every pier; boats in film rows, events along a river bend | White header, sunset peach, dusk violet |
+| Home 3, Three boats | Three films side by side with the guest slider; each boat's own rooms; compare table; pier list with one changing photo | White, pale river blue, night |
+| Home 4, Flying gallery | TLC's photos float in deep white space around a large centred headline; the scroll flies through them into a film that fills the screen; event cards that settle on one another, a pinned picture that changes with each boat, ten folding landmark panels, large rounded panels throughout. Nothing here may look like TLC's old website | White, pale river blue `#eef4fb`, sand `#f6efe6`, indigo `#30315d`, bronze buttons |
+| Home 5, One sentence | One sentence to complete over a film that changes with the occasion; six photo steps; mixed-size photo grid; boats sized by capacity | Purple header, blush, claret, fireworks |
+| Home 6, Porthole | The film in a brass porthole, then an evening on board: porthole fleet, brass pier dial, cabin windows | Night, brass, sunset |
 | Home 7, Waterline | The classic order of Home 1 seen from the surface of the river. The headline changes colour where the water crosses it; each boat floats in its own block of river; the map is a layered depth chart | Floating white header, morning sky, river blue, night |
 | Home 8, The river | The enquiry form stands on the left bank, the headline on the right, and Tower Bridge joins them. One 3D Thames winds down the whole page through a white model of London, seen from above. The Dixie Queen leads the way with the scroll, the fleet lies moored on the river, the piers stand along it, and it opens into the sea that carries the footer. The course is worked out from where the words and photographs stand, so it never runs under them | Porcelain, river blue, brass, night |
 
@@ -86,8 +87,11 @@ Home 1 made calmer, with no 3D. Same links and enquiry fields; the text is the s
 - Fleet: the guest slider stands beside the heading. The smallest boat that holds the guests opens wide and the other two narrow; pointing at a boat opens that one.
 
 ## Notes for all home designs
-- Boats are modelled from TLC's own photographs and keep their real relative sizes.
-- Footers (`build/footers.py`) all hold the same text and links. Home 2: river line with piers. Homes 3 to 9 keep the classic order (logo, contact, link columns, closing line) in the colours and shapes of their own header: 3 dusk purple with a brass line, 4 cream with a centred logo and claret bar, 5 river blue that carries on from the closing scene, with a contact line and purple bar (dusk purple when 3D is off and the scene is a photo), 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into, 9 the page's own off-white with navy type, a thin line under each heading and a navy closing line. Home 1 and all other pages keep the normal footer.
+- The Home 2 map is drawn from OpenStreetMap (`build/map/`): real streets, building shapes and heights. The line "Map data © OpenStreetMap contributors" must stay on the map.
+- TLC photos on Homes 2 to 5 are resized WebP copies in `site/img/photo/` (`build/photos.py`).
+- Boats on Homes 6 to 8 are modelled from TLC's own photographs and keep their real relative sizes.
+- Footers (`build/footers.py`) all hold the same text and links. Home 2: dusk violet with a peach river line and piers. Homes 3 to 9 keep the classic order (logo, contact, link columns, closing line) in the colours of their own header and closing scene: 3 night, carrying on from Tower Bridge at night, 4 a pale blue rounded panel that sits under the closing picture like the other panels of the page, 5 purple, carrying on from the fireworks, 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into, 9 the page's own off-white with navy type, a thin line under each heading and a navy closing line. Home 1 and all other pages keep the normal footer.
 - Words are always real page text, never part of a picture.
 - Every moving scene stops with the pause button. Reduced motion shows still scenes.
 - Scenes lower their resolution by themselves when a computer is slow.
+- From TLC's current home page, Homes 2 to 8 all carry (`build/tlc.py`): the ten landmarks with their stories, the "Your event" links with the brochure, and "Find out why it's wonderful on water". Each design styles them in its own way (Homes 2, 3 and 5 to 8 also have the compass). The Great Gatsby event (1 May 2025) is left out because it has passed.

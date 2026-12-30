@@ -349,7 +349,7 @@ def t_contact(p):
 F=dict(home=t_home,hub=t_hub,service=t_service,boat=t_boat,general=t_general,newslist=t_newslist,post=t_post,contact=t_contact)
 if __name__=='__main__':
     for d in os.listdir(SITE):
-        if d not in('css','js') : 
+        if d not in('css','js','img') : 
             q=os.path.join(SITE,d); shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     for p in PG:
         b,ld=F[p['tpl']](p)
