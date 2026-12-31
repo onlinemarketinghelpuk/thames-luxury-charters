@@ -17,9 +17,7 @@ def build(n,h):
     # 3 to 9 keep the classic footer: logo, contact, link columns, closing line. Colours and shapes come from each page's own header and sections
     elif n==3: x=f'<div class="wrap"><div class="f-top">{brand}{talk}</div>{cols(4)}{base}</div>'
     elif n==4: x=f'<div class="wrap"><div class="f-top">{brand}{talk}</div>{cols(4)}{base}</div>'
-    elif n==5:   # the page opens with one sentence to complete and closes with one sentence too: the contact details stand in the same white boxes
-        ask=f'<h2 class="vh">Contact</h2><p class="f-say">Call {tel} or <span>{re.sub(">[^<]*</a>",">email us</a>",mail)}.</span> <span class="f-at">You will find us at {re.sub("(9-10 Copper Row,) (London SE1 2LH)",r"<span>\1</span> <span>\2.</span>",addr)}</span></p>'; assert "2LH.</span>" in ask
-        x=f'<div class="wrap">{ask}<div class="f-rows">{"".join(col(g) for g in G[:4])}</div><div class="f-end">{brand}{social}</div>{base}</div>'
+    elif n==5: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     elif n==6: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     elif n==7: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div>{base}</div>'
     elif n==9: x=f'<div class="wrap"><div class="f-grid"><div>{brand}{talk}</div>{cols(4)}</div></div><div class="f-bar"><div class="wrap">{base}</div></div>'
