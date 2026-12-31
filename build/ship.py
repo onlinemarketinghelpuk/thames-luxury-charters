@@ -1,13 +1,20 @@
-"""Cuts the Elizabethan out of TLC's own photograph for the river line in Home 4. Run once; the result is site/img/ship-elizabethan.webp."""
+"""Cuts TLC's three boats out of their own photographs for Home 4. Run once.
+site/img/ship-elizabethan.webp is the small one on the river line; site/img/boat-*.webp are the large ones in the fleet section."""
 import os
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
 import numpy as np
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); K=3
-src=Image.open(f'{ROOT}/site/img/photo/galleryimages-142-elizabethan-new-upper-deck-1600.webp').convert('RGB')
-m=Image.new('L',(src.width*K,src.height*K)); d=ImageDraw.Draw(m)
+def start(f): global src,m,d; src=Image.open(f'{ROOT}/site/img/photo/{f}-1600.webp').convert('RGB'); m=Image.new('L',(src.width*K,src.height*K)); d=ImageDraw.Draw(m)
+def save(box,sizes,light=1.1,sky=None):
+    a=np.asarray(m.resize(src.size,Image.LANCZOS)).astype(float)
+    if sky: r=np.asarray(src).astype(float); q=np.zeros(a.shape,bool); q[sky[1]:sky[3],sky[0]:sky[2]]=True; a[(r[...,2]>r[...,0]+22)&(r[...,2]>150)&q]=0   # sky seen through a rail
+    out=ImageEnhance.Contrast(ImageEnhance.Brightness(src).enhance(light)).enhance(1.05); out.putalpha(Image.fromarray(a.clip(0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(.45))); out=out.crop(box)
+    for name,w in sizes: o=out.resize((w,round(w*out.height/out.width)),Image.LANCZOS); f=f'{ROOT}/site/img/{name}.webp'; o.save(f,quality=88,method=6); print(name,o.size,os.path.getsize(f)//1024,'KB')
 P=lambda s:[(float(a)*K,float(b)*K) for a,b in (q.split(',') for q in s.split())]
 poly=lambda s: d.polygon(P(s),fill=255)
 line=lambda s,w: d.line(P(s),fill=255,width=int(w*K),joint='curve')
+# ---------- Elizabethan
+start('galleryimages-142-elizabethan-new-upper-deck')
 # hull, decks, funnels and wheelhouse
 poly('246,474 330,468 400,460 480,448 560,436 620,424 660,413 716,407 717,360 721,250 725,120 727,60 728,53 764,53 764,60 762,130 759,220 756,330 754,403 800,398 878,388 878,323 863,321 880,312 950,298 999,294 999,240 1000,150 1000,138 1033,138 1032,150 1032,293 1080,294 1130,298 1131,291 1137,291 1141,300 1165,312 1181,327 1184,336 1178,345 1153,352 1154,404 1163,418 1163,440 1180,445 1198,451 1203,458 1201,526 1165,527 1162,598 1162,657 1225,655 1240,648 1250,645 1343,642 1344,672 1365,672 1365,683 1343,684 1347,790 1320,783 1230,775 1140,769 1060,764 1000,755 900,744 800,736 700,725 600,711 560,705 500,699 450,694 400,685 350,675 300,667 260,659 235,654 215,644 200,625 192,612 187,605 192,595 193,570 205,565 222,560 218,545 220,511 284,514 284,482 246,479')
 # rails, mast and boom on the foredeck
@@ -17,8 +24,19 @@ poly('1327,396 1329,449 1300,449 1285,452 1262,475 1250,487 1243,478 1243,455 12
 # the arch between the funnels, with TLC's compass
 for s in ('762,86 800,79 880,77','762,98 800,99 877,112','762,108 1002,174','920,93 960,122 1003,155','913,117 1003,167'): line(s,5)
 line('814,80 814,98',7); line('967,130 965,147',9); line('898,56 898,72',4); d.ellipse([871*K,64*K,926*K,136*K],fill=255)
-a=np.asarray(m.resize(src.size,Image.LANCZOS)).astype(float)
-# the sky seen through the rail at the stern
-r=np.asarray(src).astype(float); sky=(r[...,2]>r[...,0]+22)&(r[...,2]>150); box=np.zeros(a.shape,bool); box[480:548,215:284]=True; a[sky&box]=0
-out=src.copy(); out=ImageEnhance.Brightness(out).enhance(1.1); out=ImageEnhance.Contrast(out).enhance(1.05); out.putalpha(Image.fromarray(a.clip(0,255).astype('uint8')))
-out=out.crop((180,45,1372,795)); out=out.resize((480,round(480*out.height/out.width)),Image.LANCZOS); out.save(f'{ROOT}/site/img/ship-elizabethan.webp',quality=90,method=6); print(out.size,os.path.getsize(f'{ROOT}/site/img/ship-elizabethan.webp'))
+save((180,45,1372,795),(('ship-elizabethan',480),('boat-elizabethan',1192)),sky=(215,480,284,548))
+# ---------- Edwardian
+start('sliderimages-11-edwardian-1')
+poly('108,520 262,531 362,551 457,568 516,574 516,538 526,512 540,496 553,492 553,475 552,380 555,343 540,339 562,327 616,313 690,308 739,308 780,315 844,337 846,308 853,300 862,292 870,299 898,301 906,308 906,334 912,346 925,358 932,368 930,380 912,382 912,452 912,498 920,492 928,500 931,508 944,506 962,497 968,490 984,474 992,474 995,486 1020,485 1060,493 1080,500 1086,512 1088,520 1096,515 1096,488 1103,488 1109,497 1114,478 1118,472 1133,474 1135,486 1143,480 1152,481 1153,492 1163,502 1168,490 1167,474 1175,465 1188,466 1191,480 1203,493 1210,490 1210,474 1218,469 1226,472 1227,488 1235,494 1234,473 1243,468 1254,474 1255,487 1261,496 1262,486 1272,488 1273,501 1279,512 1281,524 1290,517 1295,505 1295,488 1309,488 1310,498 1314,492 1314,480 1320,476 1331,479 1331,494 1333,520 1334,546 1345,548 1351,562 1389,579 1480,580 1520,585 1549,591 1548,692 1555,690 1558,748 1559,760 1493,771 1354,792 1198,816 1024,829 850,838 671,844 534,832 398,811 350,806 300,812 268,828 246,784 170,640')
+poly('124,478 167,477 170,522 122,521'); poly('268,540 268,502 276,497 303,492 312,516 330,513 332,545'); poly('386,534 407,534 409,560 386,558'); poly('458,570 458,540 480,535 510,536 526,542 526,574'); poly('1435,487 1440,487 1444,560 1437,560 1432,525')
+line('121,399 562,470 782,530',4); line('128,437 462,488 562,511',3); line('125,470 348,498 562,536',3); line('912,455 1096,492',3); line('1096,487 1440,558',3.5)
+for x,t,b in ((169,406,524),(282,423,500),(429,452,560),(475,471,540),(562,470,588),(677,506,610),(901,452,565),(951,463,570),(1096,486,580),(1351,540,595),(1386,548,600),(1419,554,610),(1440,556,610)): line(f'{x},{t} {x},{b}',5)
+line('126,399 123,520',7); line('134,402 170,440 262,512',3); line('422,552 460,484',3)
+save((96,285,1572,850),(('boat-edwardian',1200),),1.06)
+# ---------- Dixie Queen
+start('galleryimages-144-dixie-queen-paddle-steamer')
+poly('56,645 78,640 74,616 82,612 82,566 88,547 108,534 160,530 176,527 176,517 188,510 188,472 197,452 204,441 267,438 313,437 354,427 370,427 367,415 381,405 388,400 388,384 399,378 449,380 472,384 483,375 520,371 520,304 522,300 576,287 604,269 615,277 700,276 712,276 712,248 709,218 740,218 736,248 738,276 780,284 830,288 926,293 926,304 955,306 955,220 951,217 952,184 987,184 985,218 983,302 1018,305 1019,315 1055,322 1057,338 1080,338 1114,350 1115,382 1125,386 1160,382 1210,392 1212,413 1260,418 1262,404 1285,404 1288,422 1400,431 1462,434 1464,415 1478,412 1491,416 1497,447 1503,525 1512,527 1562,529 1561,536 1532,536 1530,610 1566,606 1566,612 1548,622 1498,631 1235,645 1100,652 962,658 780,668 649,677 449,680 295,677 262,672 95,668 67,652')
+d.ellipse([820*K,204*K,862*K,262*K],fill=255); line('738,262 800,232 822,224',3.5); line('738,272 790,250 822,243',3.5); line('861,218 905,221 953,232',3.5); line('861,242 905,238 953,242',3.5)
+line('1166,385 1300,395 1462,413',2.5)
+for x,t,b in ((1210,388,415),(1262,392,420),(1310,396,426),(1356,400,430),(1405,405,433),(1445,410,436)): line(f'{x},{t} {x},{b}',2.5)
+save((48,178,1574,688),(('boat-dixie-queen',1200),),1.08)

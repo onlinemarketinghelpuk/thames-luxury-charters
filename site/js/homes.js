@@ -171,9 +171,24 @@
     if(!calm)setInterval(function(){if(in6&&!mine&&!halted&&!document.hidden&&innerWidth>=992)turn6((cur6+1)%6)},3600);
   }
 
+  /* Home 4: one boat at a time on the river. The boat that is there sails away, the next one comes in */
+  var dock4=$('.dock4');
+  if(dock4){
+    var fleet4=dock4.closest('section'),ships4=all('.moor4',dock4),keys4=all('.pick4 button',fleet4),sail5=0,rest4=true,in4=false,due4=0,x4=null,
+      moor=function(i){i=(i+ships4.length)%ships4.length;keys4.forEach(function(k,n){k.setAttribute('aria-pressed',n===i)});if(i===sail5&&ships4[i].classList.contains('on'))return;
+        ships4.forEach(function(l,n){l.inert=n!==i;if(n!==i&&l.classList.contains('on')){l.classList.remove('on');l.classList.add('gone');clearTimeout(l.t4);l.t4=setTimeout(function(){l.classList.remove('gone');var p=$('.rooms4 [aria-pressed=true]',l);if(p)p.click()},calm?0:1250)}});
+        var l=ships4[i];clearTimeout(l.t4);l.classList.remove('gone');l.offsetWidth;l.classList.add('on');sail5=i;due4=performance.now()+7500};
+    dock4.classList.add('live');$('.pick4',fleet4).hidden=false;all('.hull4 img',dock4).forEach(function(i){i.loading='eager'});keys4.forEach(function(k,i){k.setAttribute('aria-pressed',i===0);k.addEventListener('click',function(){rest4=false;moor(i)})});ships4.forEach(function(l){l.inert=true});
+    if(calm||!window.IntersectionObserver)moor(0);else new IntersectionObserver(function(e){in4=e[e.length-1].isIntersecting;if(in4&&!ships4[sail5].classList.contains('on'))moor(0)},{threshold:.3}).observe(dock4);
+    /* left alone, the fleet passes by; a click, a finger or the keyboard stops that */
+    ['pointerdown','focusin'].forEach(function(e){fleet4.addEventListener(e,function(){rest4=false})});dock4.addEventListener('pointermove',function(){due4=performance.now()+7500});
+    if(!calm)setInterval(function(){if(rest4&&in4&&!halted&&!document.hidden&&performance.now()>due4)moor(sail5+1)},400);
+    dock4.addEventListener('touchstart',function(e){x4=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});dock4.addEventListener('touchend',function(e){if(!x4)return;var dx=e.changedTouches[0].clientX-x4[0],dy=e.changedTouches[0].clientY-x4[1];x4=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)moor(sail5+(dx<0?1:-1))},{passive:true});
+  }
+
   /* Home 4: small pictures of each boat's rooms. One click and the room comes in with the tide, another and the film is back */
   all('.moor4').forEach(function(m){
-    var film=$('.ph',m),rooms=all('.rooms4 li',m),foam=document.createElement('div'),now=null,stop=null,label=function(){rooms.forEach(function(l){$('button',l).setAttribute('aria-pressed',l===now)})};foam.className='foam4';film.after(foam);
+    var film=$('.hull4',m),rooms=all('.rooms4 li',m),foam=document.createElement('div'),now=null,stop=null,label=function(){rooms.forEach(function(l){$('button',l).setAttribute('aria-pressed',l===now)})};foam.className='foam4';film.after(foam);
     rooms.forEach(function(l){var i=$('img',l),b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show the room: '+i.alt);b.addEventListener('click',function(){
       if(stop)stop();all('.room4',m).slice(0,-1).forEach(function(r){r.remove()});var old=$('.room4',m),back=now===l;now=back?null:l;label();
       if(back){if(old)old.remove();return}
@@ -181,15 +196,34 @@
       var go=function(){if(calm){if(old)old.remove();return}stop=tide(r,foam,1100,function(){if(old)old.remove()})};if(!calm)r.style.clipPath='inset(0 100% 0 0)';if(big.complete)go();else{big.addEventListener('load',go,{once:true});big.addEventListener('error',function(){r.remove();now=null;label()},{once:true})}});l.append(b)});label();
   });
 
-  /* Home 4: the pier under the pointer shows itself beside it */
-  var ports4=$('.ports4');
-  if(ports4&&matchMedia('(hover:hover) and (min-width:62rem)').matches){
-    var peek4=document.createElement('div'),px=0,py=0,cx=0,cy=0,run=0,on4=false,follow=function(){var dx=px-cx,dy=py-cy;cx+=dx*(calm?1:.16);cy+=dy*(calm?1:.16);peek4.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px) perspective(900px) rotateY('+clamp(dx*.09,-16,16).toFixed(1)+'deg) rotateX('+clamp(-dy*.09,-12,12).toFixed(1)+'deg)';run=on4||Math.abs(dx)+Math.abs(dy)>.5?requestAnimationFrame(follow):0},
-      aim=function(x,y){px=clamp(x+28,8,innerWidth-352);py=y>innerHeight*.55?y-262:y+34;if(!on4){cx=px;cy=py}},
-      peek=function(l){var i=new Image();i.alt='';i.src=l.dataset.pic;peek4.append(i);while(peek4.children.length>2)peek4.firstChild.remove();if(!calm)i.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:420,easing:'cubic-bezier(.6,0,.2,1)'});on4=true;peek4.classList.add('on');if(!run)run=requestAnimationFrame(follow)},hide=function(){on4=false;peek4.classList.remove('on')};
-    peek4.className='peek4';peek4.setAttribute('aria-hidden','true');document.body.append(peek4);
-    all('li',ports4).forEach(function(l){var a=$('a',l);a.addEventListener('pointerenter',function(e){aim(e.clientX,e.clientY);peek(l)});a.addEventListener('pointerleave',hide);a.addEventListener('focus',function(){if(!a.matches(':focus-visible'))return;var r=a.getBoundingClientRect();aim(r.left,r.bottom);peek(l)});a.addEventListener('blur',hide)});
-    ports4.addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)});addEventListener('scroll',hide,{passive:true});
+  /* Home 4: the map of London. A pier's name, or its light on the map, brings the map to it and stands its picture there. Left alone, the map visits the piers one by one */
+  var quay4=$('.quay4');
+  if(quay4){
+    var land4=$('.land4',quay4),row4=$('.ports4',quay4),names4=all('li',row4),pins4=all('.land4 li',quay4),spot4b=document.createElement('a'),pier4=-1,held4=false,here4=false,wait4=0,until4=0,quiet4=0,slide4=matchMedia('(max-width:62rem)'),
+      num=function(l,k){return parseFloat(l.style.getPropertyValue(k))},
+      place4=function(){if(pier4<0)return;var a=$('a',pins4[pier4]).getBoundingClientRect(),q=quay4.getBoundingClientRect();spot4b.style.transform='translate('+((a.left+a.right)/2-q.left).toFixed(1)+'px,'+((a.top+a.bottom)/2-q.top).toFixed(1)+'px)'},
+      follow4=function(t){place4();if(t<until4)requestAnimationFrame(follow4);else until4=0},
+      go4=function(i){
+        if(i===pier4)return;pier4=i;names4.forEach(function(l,n){l.classList.toggle('on',n===i)});pins4.forEach(function(l,n){l.classList.toggle('on',n===i)});spot4b.classList.remove('on');
+        if(i<0){land4.style.removeProperty('--cx');land4.style.removeProperty('--cy');land4.style.removeProperty('--z');return}
+        var x=num(pins4[i],'--x'),y=num(pins4[i],'--y'),z=slide4.matches?1.15:1.45,w=land4.offsetWidth*z,h=land4.offsetHeight*z,ex=quay4.clientWidth*.56/w,ey=quay4.clientHeight*.1/h,side=quay4.clientWidth*(slide4.matches?.2:.34)/w;
+        land4.style.setProperty('--z',z);land4.style.setProperty('--cx',clamp(clamp(x,ex,1-ex),x-side,x+side).toFixed(4));land4.style.setProperty('--cy',Math.min(y+(slide4.matches?.03:.05)/z,1-ey).toFixed(4));
+        var l=names4[i],pic=new Image(),show=function(){if(pier4!==i)return;spot4b.href=$('a',l).href;spot4b.innerHTML='<span><b></b></span>';$('b',spot4b).textContent=l.textContent;spot4b.firstChild.prepend(pic);place4();spot4b.classList.add('on')};
+        pic.alt='';pic.src=l.dataset.pic;setTimeout(function(){if(pic.complete)show();else pic.addEventListener('load',show,{once:true})},calm?0:420);
+        var run=until4>0;until4=performance.now()+1700;if(!run)requestAnimationFrame(follow4)},
+      free4=function(){held4=false;wait4=performance.now()+2600;setTimeout(function(){if(!held4&&!slide4.matches&&performance.now()>=wait4-60)go4(-1)},2600)},
+      mid4b=function(){var c=row4.getBoundingClientRect(),m=c.left+c.width/2,b=0,d=1e9;names4.forEach(function(l,n){var r=l.getBoundingClientRect(),e=Math.abs((r.left+r.right)/2-m);if(e<d){d=e;b=n}});return b};
+    spot4b.className='spot4';spot4b.tabIndex=-1;spot4b.setAttribute('aria-hidden','true');quay4.append(spot4b);
+    names4.concat(pins4).forEach(function(l,n){var i=n%names4.length,a=$('a',l);
+      a.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;held4=true;go4(i)});a.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')free4()});
+      a.addEventListener('focus',function(){if(a.matches(':focus-visible')){held4=true;go4(i)}});a.addEventListener('blur',free4)});
+    spot4b.addEventListener('pointerenter',function(){held4=true});spot4b.addEventListener('pointerleave',free4);
+    /* on a phone the names slide, and the one in the middle is the pier on the map */
+    row4.addEventListener('scroll',function(){if(!slide4.matches)return;clearTimeout(quiet4);quiet4=setTimeout(function(){go4(mid4b())},110)},{passive:true});
+    ['pointerdown','wheel','touchstart'].forEach(function(e){row4.addEventListener(e,function(){wait4=performance.now()+9000},{passive:true})});
+    addEventListener('resize',function(){var i=pier4;if(i<0)return;pier4=-1;go4(i)});
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){here4=e[e.length-1].isIntersecting;if(here4){wait4=Math.max(wait4,performance.now()+2600);if(slide4.matches&&pier4<0)go4(mid4b())}},{threshold:.55}).observe(quay4);
+    if(!calm)setInterval(function(){if(!here4||held4||halted||document.hidden||performance.now()<wait4)return;wait4=performance.now()+4200;var i=(pier4+1)%names4.length;if(slide4.matches){var l=names4[i];row4.scrollTo({left:l.offsetLeft+l.offsetWidth/2-row4.clientWidth/2-(row4.offsetParent===quay4?0:row4.offsetLeft),behavior:'smooth'})}else go4(i)},300);
   }
 
   /* Home 4: slow drift of the film in the bend and of the middle column, and pictures that open when they are reached */

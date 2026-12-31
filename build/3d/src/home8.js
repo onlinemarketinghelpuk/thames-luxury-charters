@@ -5,15 +5,23 @@ import {boat} from './boats.js';import {porcelain,bridge,wheel,LAND,town} from '
 const K=Math.SQRT1_2,D=.62,RIM=.34;   // seen from 45 degrees above; depth of the river below its walls; width of the wall top
 const riverMat=u=>new T.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,vertexShader:'attribute vec3 a;attribute vec2 n;varying vec3 A;varying vec2 N,P;void main(){A=a;N=n;P=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 A;varying vec2 N,P;uniform float t,sea0,sea1;
   float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float web(vec2 p,float t){float a=0.;for(int i=0;i<3;i++){p+=vec2(sin(p.y*1.3+t*.7),cos(p.x*1.1-t*.6))*.55;a+=pow(1.-abs(sin(p.x*1.7+p.y)*cos(p.y*1.5-p.x*.7)),6.);p*=1.45;}return a*.4;}
+  // the surface: many small waves from different directions, each pushed along by the ones before it. Returns slope and height
+  vec3 waves(vec2 p,float px,float t){float a=.6,f=1.05,k=1.,sp=1.05,sum=0.;vec3 o=vec3(0.);for(int i=0;i<17;i++){vec2 d=vec2(cos(a),sin(a));float x=dot(d,p)*f+t*sp,w=exp(sin(x)-1.),q=w*cos(x),m=k*(1.-smoothstep(.7,2.,f*px));o.xy+=d*q*f*m;o.z+=w*m;p-=d*q*k*.30/f*1.6;sum+=k;a+=2.17+.31*sin(float(i)*1.7);f*=1.25;k*=.83;sp*=1.12;}return vec3(o.xy*.125,o.z/sum);}
   void main(){float s=A.x,w=A.y,e=fwidth(s)*1.2;float rim=abs(s)-w;vec3 c;float al=1.;
     if(rim>0.){float q=rim/${RIM.toFixed(2)};c=mix(vec3(.995),vec3(.90,.925,.955),smoothstep(.72,1.,q)*.6+(1.-smoothstep(0.,.16,q))*.5);al=1.-smoothstep(${RIM.toFixed(2)}-e,${RIM.toFixed(2)},rim);}
     else{float s2=s-${D.toFixed(2)}*N.y,over=abs(s2)-w;
       if(over>0.){float f=clamp(-rim/max(abs(s2)-abs(s),.0001),0.,1.);c=mix(vec3(.90,.92,.95),vec3(.60,.69,.80),f*.9);float j=fract(A.z*.9);c*=1.-.05*step(.94,j);c=mix(c,vec3(.34,.52,.68),smoothstep(.80,.96,f)*.75);}
-      else{vec2 p=vec2(P.x,P.y-${D.toFixed(2)});float in0=-over,sea=smoothstep(sea0,sea1,p.y);vec2 fl=vec2(s2*1.5,A.z*.55-t*.5);float r1=ns(fl*vec2(1.,1.6)),r2=ns(vec2(s2*3.6+t*.2,A.z*1.7-t*1.1)),r3=ns(p*2.7+vec2(t*.35,-t*.25));
-        vec3 sh=mix(vec3(.36,.70,.86),vec3(.20,.50,.76),sea),dp=mix(vec3(.095,.37,.65),vec3(.060,.235,.475),sea);float d=smoothstep(0.,min(2.6,w*.85),in0+(r1-.5)*.5);c=mix(sh,dp,d);
-        c+=(r2-.5)*.075+(r1-.5)*.07;c+=vec3(.55,.80,.92)*web(p*.62+vec2(0.,-t*.12),t*.55)*mix(.20,.10,sea);c+=vec3(1.)*smoothstep(.80,.98,ns(vec2(p.x*2.1+t*.25,p.y*7.5-t*.5))*.62+r3*.42)*.40;
-        c+=vec3(.75,.88,.95)*(1.-smoothstep(0.,.10,in0+(r3-.5)*.08))*.55;
+      else{vec2 p=vec2(P.x,P.y-${D.toFixed(2)});float in0=-over,sea=smoothstep(sea0,sea1,p.y);
+        float gust=ns(p*.21+vec2(t*.10,-t*.07))*.65+ns(p*.55+vec2(-t*.12,t*.16))*.35;gust=smoothstep(.25,.78,gust);   // wind darkens the water in patches
+        vec3 wv=waves(p*1.25,fwidth(P.x)*1.25,t*1.15);float edge=smoothstep(0.,1.1,in0);vec2 g=wv.xy*mix(.8,1.35,gust)*mix(.55,1.,edge);
+        vec3 n=normalize(vec3(-g.x,1.,-g.y)),v=vec3(0.,.7071,.7071),q=reflect(-v,n);float nv=max(dot(n,v),0.),fr=.03+.97*pow(1.-nv,4.);
+        vec3 sky=mix(vec3(.93,.95,.965),vec3(.42,.61,.78),smoothstep(.05,.85,q.y));sky=mix(sky,vec3(1.,.965,.90),.35*smoothstep(.2,-.7,q.x));
+        float d=smoothstep(0.,min(3.2,w),in0+(ns(p*.9)-.5)*1.1);
+        vec3 dp=mix(vec3(.066,.232,.345),vec3(.042,.165,.300),sea),sh=mix(vec3(.225,.440,.490),vec3(.110,.300,.420),sea);c=mix(sh,dp,d);
+        c*=mix(1.10,.84,gust);c+=vec3(.06,.15,.175)*smoothstep(.28,.62,wv.z)*(1.-.3*gust);   // light through the crests
+        c=mix(c,sky,clamp(fr*2.6,0.,.85));
+        vec3 hv=normalize(vec3(-.20,.90,.40));float sp=max(dot(n,hv),0.);c+=vec3(1.,.95,.86)*(pow(sp,420.)*1.25+pow(sp,60.)*.10)*mix(.35,1.,gust);
+        float lap=in0+(ns(vec2(A.z*1.6,s2*2.)+vec2(t*.35,0.))-.5)*.20+sin(t*.8+A.z*.7)*.03;c=mix(c,vec3(.86,.92,.94),(1.-smoothstep(.02,.13,lap))*.55);
         float side=dot(N,vec2(-.80,.30))*sign(s2);c*=1.-.30*smoothstep(.0,.6,side)*(1.-smoothstep(.10,.85,in0));}
     }gl_FragColor=vec4(c,al);}`});
 const box=(e,o)=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top-o,b:r.bottom-o,w:r.width,h:r.height,x:(r.left+r.right)/2,y:(r.top+r.bottom)/2-o}};
@@ -39,7 +47,7 @@ const run=M=>view(M,v=>{
   const sm=new T.ShadowMaterial({color:'#3f5686',opacity:.3,depthWrite:false}),floor=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),sm);floor.receiveShadow=true;floor.renderOrder=-2;s.add(floor);
   const br=bridge(mat);s.add(br.g);const we=wheel(mat);s.add(we.g);const L={};for(const k in LAND)s.add(L[k]=LAND[k](mat));let homes=null;
   // boats, each with its own wash and a soft reflection
-  const fleet={};const make=k=>{const g=boat(k);g.night(.55);const r=new T.Group,m=paint({rough:.6});m.transparent=true;m.opacity=.2;m.depthWrite=false;g.layers3.forEach(p=>{const q=new T.Mesh(p.geometry,m);q.renderOrder=-1;r.add(q)});r.scale.y=-1;r.position.y=.04;g.add(r);const f=wake(k==='dq'?8:6.5,1.35);f.renderOrder=-1;g.add(f);g.wash=f.u.k;g.wt=f.u.t;s.add(g);return g};
+  const fleet={};const make=k=>{const g=boat(k);g.night(.55);const r=new T.Group,m=paint({rough:.6});m.transparent=true;m.opacity=.07;m.depthWrite=false;g.layers3.forEach(p=>{const q=new T.Mesh(p.geometry,m);q.renderOrder=-1;r.add(q)});r.scale.y=-1;r.position.y=.04;g.add(r);const f=wake(k==='dq'?8:6.5,1.35);f.renderOrder=-1;g.add(f);g.wash=f.u.k;g.wt=f.u.t;s.add(g);return g};
   for(const k of['dq','el','ed'])fleet[k]=make(k);const guide=make('dq'),tender=make('ed');
   const rod=new Bag;rod.box(1,.09,.42,[.5,.02,0],C.brass);for(const x of[.12,.9])for(const z of[.17,-.17])rod.cyl(.05,.05,.9,[x,-.2,z],'#a57c4e',{seg:6});const jet=new T.InstancedMesh(rod.geometry(),paint({rough:.35,night:.6}),40);const lb=new Bag;lb.cyl(.03,.03,.42,[0,.2,0],C.brass,{seg:6}).ball(.13,[0,.46,0],'#fff1d0',{seg:12,glow:.8});const tips=new T.InstancedMesh(lb.geometry(),jet.material,40);tips.frustumCulled=false;s.add(tips);jet.castShadow=true;jet.frustumCulled=false;s.add(jet);
   let W=2,H=2,U=40,off=0,MH=1,pts=[],cum=[],K1={},want=-1,at=-1,vel=0,piers=[],goal=0,tu=0,open=0,cards=[],ready=false,y0=0;const X=x=>(x-W/2)/U,Z=y=>y/(U*K),V=new T.Vector3;
