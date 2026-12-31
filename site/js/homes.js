@@ -84,39 +84,43 @@
   if(show){var pick=function(li){var u=new URL(li.dataset.pic,location.href).href;all('.quay3 li').forEach(function(l){l.classList.toggle('on',l===li)});if(show.dataset.u===u)return;show.dataset.u=u;var n=new Image();n.onload=function(){if(show.dataset.u!==u)return;var o=show.cloneNode();show.after(o);show.removeAttribute('srcset');show.src=u;setTimeout(function(){o.style.opacity=0;setTimeout(function(){o.remove()},calm?0:420)},20)};n.src=u};
     all('.quay3 li').forEach(function(l){l.addEventListener('pointerenter',function(){pick(l)});l.addEventListener('focusin',function(){pick(l)})})}
 
-  /* Home 4: the scroll flies through TLC's photos, which float at different depths, and ends in a film that fills the screen */
-  var fly4=$('.fly4');
-  if(fly4&&real&&!calm){
-    var deep4=$('.deep4',fly4),fl4=all('.fl4',deep4).map(function(e){return{e:e,z:+e.dataset.z,far:e.classList.contains('in4')?[1000,420]:[3500,1500]}}),goal4=$('.arrive4',deep4),mid4=$('.mid4',fly4),over4=$('.over4',fly4),mx=0,my=0,lx=0,ly=0,lean4=0,END4=3700,
-      fade4=function(e,o){e.style.opacity=o.toFixed(3);e.style.visibility=o<.01?'hidden':'visible'},
-      draw4=function(){var r=fly4.getBoundingClientRect();if(r.bottom<-50)return;var p=clamp((78-r.top)/(r.height-innerHeight),0,1),t=clamp(p/.74,0,1),cam=END4*(1-Math.pow(1-t,1.35)),calm4=1-t;
-        deep4.style.transform='rotateX('+(ly*-3.2*calm4).toFixed(3)+'deg) rotateY('+(lx*4.5*calm4).toFixed(3)+'deg) translateZ('+cam.toFixed(1)+'px)';
-        fl4.forEach(function(f){var d=f.z+cam;fade4(f.e,clamp((d+f.far[0])/f.far[1],0,1)*clamp((530-d)/280,0,1))});
-        fade4(goal4,clamp((cam-END4+2000)/350,0,1));fade4(mid4,1-clamp((p-.015)/.055,0,1));mid4.style.transform='scale('+(1+p*1.5).toFixed(3)+')';fade4(over4,clamp((p-.72)/.08,0,1));over4.style.transform='translateY('+(40*(1-clamp((p-.72)/.1,0,1))).toFixed(1)+'px)'},
-      ease4=function(){lean4=0;lx+=(mx-lx)*.07;ly+=(my-ly)*.07;draw4();if(Math.abs(mx-lx)+Math.abs(my-ly)>.004&&!halted)lean4=requestAnimationFrame(ease4)};
-    onFrame(draw4);if(matchMedia('(hover:hover)').matches)fly4.addEventListener('pointermove',function(e){if(halted)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(!lean4)lean4=requestAnimationFrame(ease4)});
+  /* Home 4: a picture comes in like the tide. Its edge is a bend of the river, with a line of light blue ahead of it */
+  function tide(pic,foam,ms,done){
+    var b=pic.getBoundingClientRect(),w=b.width,h=b.height,t0=0,dead=false,
+      edge=function(k,x){var a=w*.13*Math.sin(Math.PI*k)+w*.03,s=function(f){return (x+a*f).toFixed(1)};return 'path("M-60 -2H'+s(.9)+'C'+s(1.5)+' '+(h*.2).toFixed(1)+' '+s(-1.7)+' '+(h*.32).toFixed(1)+' '+s(-.6)+' '+(h*.55).toFixed(1)+'S'+s(1.1)+' '+(h*.86).toFixed(1)+' '+s(-.2)+' '+(h+2).toFixed(1)+'H-60Z")'},
+      step=function(t){if(dead)return;t0=t0||t;var k=clamp((t-t0)/ms,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,x=-w*.2+w*1.4*e;pic.style.clipPath=edge(k,x);foam.style.clipPath=edge(k,x+w*.028*Math.sin(Math.PI*k));if(k<1)requestAnimationFrame(step);else{pic.style.clipPath='';foam.style.visibility='hidden';if(done)done()}};
+    pic.style.clipPath='inset(0 100% 0 0)';foam.style.clipPath='inset(0 100% 0 0)';foam.style.visibility='visible';requestAnimationFrame(step);return function(){dead=true;pic.style.clipPath=''}
   }
 
-  /* Home 4: each event card settles under the next one */
-  var pile4=$('.pile4 ul');
-  if(pile4&&!calm){
-    var cards4=all('li',pile4),tops4=function(i){var y=pile4.getBoundingClientRect().top+scrollY;for(var k=0;k<i;k++)y+=cards4[k].offsetHeight+parseFloat(getComputedStyle(cards4[k]).marginBottom)+20;return y},
-      sink4=onFrame(function(){if(innerWidth<992){cards4.forEach(function(c){c.style.transform=''});return}cards4.forEach(function(c,i){var n=cards4[i+1];if(!n)return;var a=c.getBoundingClientRect(),q=clamp(1-(n.getBoundingClientRect().top-a.top-18)/c.offsetHeight,0,1);c.style.transform='scale('+(1-.05*q).toFixed(4)+')'})});
-    cards4.forEach(function(c,i){c.addEventListener('focusin',function(e){if(innerWidth<992||!e.target.matches(':focus-visible'))return;scrollTo({top:tops4(i)-parseFloat(getComputedStyle(c).top),behavior:'instant'});sink4()})});
+  /* Home 4: the header is clear while it lies over the film. The film comes in with the tide, and a boat sails the course of the Thames past ten landmarks */
+  var hero4=$('.hero4');
+  if(hero4){
+    var B4=document.body,stage4=$('.stage4',hero4),run4=$('.run4',hero4),way4=$('.way4',run4),stops=all('li',run4),tales4=all('.tales>li',hero4),boat4=document.createElement('i'),L4=way4.getTotalLength(),at4=0,goal4=null,open4=-1,now4=-1,seen4=true,last4=0,over4=false,big4=matchMedia('(min-width:62rem)');
+    onFrame(function(){B4.classList.toggle('clear4',hero4.getBoundingClientRect().top+stage4.offsetHeight>90)});
+    boat4.className='boat4';boat4.setAttribute('aria-hidden','true');run4.append(boat4);hero4.classList.add('live4');
+    var spot4=stops.map(function(s,i){var x=parseFloat(s.style.getPropertyValue('--x'))*14.4,y=parseFloat(s.style.getPropertyValue('--y'))*3,best=0,m=1e9;for(var l=0;l<=L4;l+=4){var p=way4.getPointAtLength(l),d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(d<m){m=d;best=l}}tales4[i].style.setProperty('--x',s.style.getPropertyValue('--x'));tales4[i].style.setProperty('--y',s.style.getPropertyValue('--y'));return best}),
+      put4=function(){var p=way4.getPointAtLength(at4);boat4.style.left=p.x/14.4+'%';boat4.style.top=p.y/3+'%';way4.style.strokeDasharray=at4/L4+' 2'},
+      show4=function(i){if(i===now4)return;now4=i;stops.forEach(function(s,n){s.classList.toggle('on',n===i)});tales4.forEach(function(s,n){s.classList.toggle('on',n===i)})},
+      close4=function(back){if(open4<0)return;tales4[open4].classList.remove('open');if(back)$('a',stops[open4]).focus({preventScroll:true});open4=-1;goal4=null},
+      pick4=function(i,full){if(open4>=0&&open4!==i)close4();goal4=spot4[i];if(calm||halted){at4=goal4;put4()}show4(i);if(full){open4=i;tales4[i].classList.add('open')}},
+      sail4=function(t){requestAnimationFrame(sail4);var d=Math.min(60,t-last4);last4=t;if(!seen4||halted||document.hidden)return;if(goal4!==null){at4+=(goal4-at4)*Math.min(1,d*.006);put4();return}if(over4)return;at4+=d*L4/70000;if(at4>L4)at4=0;put4();var n=-1;spot4.forEach(function(s,i){if(at4>s-L4*.012&&at4<s+L4*.05)n=i});show4(n)};
+    way4.setAttribute('pathLength','1');at4=calm?spot4[5]:spot4[0]-L4*.05;put4();if(calm)show4(5);
+    stops.forEach(function(s,i){var a=$('a',s);a.addEventListener('click',function(e){if(!big4.matches)return;e.preventDefault();if(open4===i){close4();return}pick4(i,true);var x=$('.shut4',tales4[i]);x.focus({preventScroll:true})});a.addEventListener('pointerenter',function(){if(open4<0)pick4(i)});a.addEventListener('pointerleave',function(){if(open4<0)goal4=null})});
+    tales4.forEach(function(l){var x=document.createElement('button');x.type='button';x.className='shut4';x.setAttribute('aria-label','Close '+$('h3',l).textContent);x.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';x.addEventListener('click',function(){close4(true)});l.append(x)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close4(true)});document.addEventListener('pointerdown',function(e){if(open4>=0&&!e.target.closest('.tales,.run4'))close4()});
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){seen4=e[e.length-1].isIntersecting}).observe(run4);
+    if(!calm){requestAnimationFrame(sail4);var film4=$('.film4',stage4),im4=$('img',film4),come4=function(){tide(film4,$('.foam4',stage4),1700)};if(scrollY<innerHeight/2){if(im4.complete)come4();else{film4.style.clipPath='inset(0 100% 0 0)';im4.addEventListener('load',come4,{once:true});im4.addEventListener('error',function(){film4.style.clipPath=''},{once:true})}}}
   }
 
-  /* Home 4: the film beside the boats changes to the boat being read */
-  var dock4=$('.dock4');
-  if(dock4){
-    var reels4=all('.reel4 .ph',dock4),names4=all('li',dock4),boat4=-1;dock4.classList.add('live');
-    onFrame(function(){var m=innerWidth<992?innerHeight*.72:innerHeight*.55,n=0;names4.forEach(function(l,i){if(l.getBoundingClientRect().top<m)n=i});if(n===boat4)return;reels4.forEach(function(r,i){r.classList.toggle('was',i===boat4);r.classList.toggle('on',i===n)});boat4=n});
-  }
-
-  /* Home 4: ten landmarks, one open at a time */
-  var fan4=$('.fan4 .tales');
-  if(fan4){
-    var folds=all('li',fan4),unfold=function(n){folds.forEach(function(l,i){l.classList.toggle('on',i===n)})};fan4.classList.add('live');
-    folds.forEach(function(l,i){var b=document.createElement('button'),s=document.createElement('span');b.type='button';b.className='open4';s.textContent=$('h3',l).textContent;b.append(s);b.addEventListener('click',function(){unfold(i);var a=$('.go a',l)||$('h3',l);if(a.tagName==='H3')a.tabIndex=-1;a.focus({preventScroll:true})});l.append(b)});unfold(5);
+  /* Home 4: six occasions. The picture follows the one that is pointed at, and moves on by itself until then */
+  var six4=$('.six4 ul');
+  if(six4){
+    var occ4=all('li',six4),foam6=document.createElement('li'),cur6=0,z6=1,stop6=null,mine=false,in6=false;foam6.className='foam4';foam6.setAttribute('role','presentation');foam6.setAttribute('aria-hidden','true');six4.append(foam6);six4.classList.add('live');
+    var turn6=function(i){if(i===cur6)return;if(stop6)stop6();occ4[cur6].classList.remove('on');cur6=i;var l=occ4[i],p=$('.ph',l);l.classList.add('on');z6+=2;foam6.style.zIndex=z6-1;p.style.zIndex=z6;if(z6>990){z6=3;occ4.forEach(function(o){$('.ph',o).style.zIndex=0});p.style.zIndex=3}stop6=calm||innerWidth<992?null:tide(p,foam6,900)};
+    occ4[0].classList.add('on');$('.ph',occ4[0]).style.zIndex=1;
+    occ4.forEach(function(l,i){var a=$('h3 a',l);a.addEventListener('pointerenter',function(){mine=true;turn6(i)});a.addEventListener('focus',function(){mine=true;turn6(i)})});six4.addEventListener('pointerleave',function(){mine=false});
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){in6=e[e.length-1].isIntersecting},{threshold:.4}).observe(six4);
+    if(!calm)setInterval(function(){if(in6&&!mine&&!halted&&!document.hidden&&innerWidth>=992)turn6((cur6+1)%6)},3600);
   }
 
   /* rows of cards that slide sideways: the arrows move one card */
