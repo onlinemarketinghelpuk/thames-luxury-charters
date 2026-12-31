@@ -1,4 +1,4 @@
-/* Behaviour for home page designs 2 to 8. site.js runs first. Every page still works without this file. */
+/* Behaviour for home page designs 2 to 9. site.js runs first. Every page still works without this file. */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=net.saveData||/2g/.test(net.effectiveType||'');
@@ -28,8 +28,56 @@
     if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(v.parentNode);else sync();
   });
 
-  /* fetch the 3D scenes once the page is readable. Skipped on data saver and very slow connections */
+  /* Homes 6 to 8: fetch the 3D scenes once the page is readable. Skipped on data saver and very slow connections */
   if(!thrifty&&/\bh[6-8]\b/.test(document.body.className)&&window.WebGL2RenderingContext){var me=document.currentScript,sc=document.createElement('script');sc.src=me.src.replace(/homes\.js.*$/,'scenes.js?v='+me.dataset.scenes);sc.async=true;document.body.append(sc)}
+
+
+  /* Home 9: the smallest boat that holds the guests opens wide; pointing at another opens that one instead */
+  var b9=$('.best9');
+  if(b9){
+    var n9=$('#fg'),st9=$('#fs'),bo9=all('.boat',b9),wide=function(k){b9.dataset.wide=k+1},best=function(){var k=0;bo9.forEach(function(b,i){if(+n9.value<=+b.dataset.caps.split(',')[st9.value])k=i});wide(k)};
+    [n9,st9].forEach(function(e){e.addEventListener('input',best)});addEventListener('pageshow',best);best();
+    bo9.forEach(function(b,i){b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')wide(i)});b.addEventListener('focusin',function(){wide(i)})});
+    b9.addEventListener('pointerleave',best);b9.addEventListener('focusout',best);
+  }
+
+  /* Home 9: pointing at a landmark, tapping it or reaching it with the keyboard opens its photo and text; with a mouse, a click on the open one goes to its pier page */
+  var bd=$('.board9');
+  if(bd){
+    var route=$('.water',bd),mark=$('.mark',bd),len=route.getTotalLength(),row=$('.piers9',bd),chart=$('.chart9',bd),busy=0,at=0,run=0,want='',stops={};
+    all('.map9 [data-p]',bd).forEach(function(a){
+      var id=a.dataset.p,c=$('.dot',a),x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),best=1e9,s=0;
+      for(var i=0;i<=400;i++){var q=route.getPointAtLength(len*i/400),d=Math.hypot(q.x-x,q.y-y);if(d<best){best=d;s=len*i/400}}
+      stops[id]={a:a,s:s,x:x,y:y};
+      a.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')pick(id)});
+      a.addEventListener('focus',function(){if(a.matches(':focus-visible'))pick(id)});
+      a.addEventListener('click',function(e){
+        if(swipe()){e.preventDefault();busy=performance.now()+900;pick(id);var li=$('.piers9 [data-p="'+id+'"]',bd);row.scrollTo({left:li.offsetLeft-$('li',row).offsetLeft,behavior:calm?'auto':'smooth'})}
+        else if(want!==id){e.preventDefault();pick(id)}
+      });
+    });
+    /* small screens: the map and the photos are two rows to swipe, and each follows the other */
+    var swipe=function(){return getComputedStyle(row).display==='flex'},
+    near=function(){var L=all('li',row),x=row.getBoundingClientRect().left+20,b=null,m=1e9;if(row.scrollLeft+row.clientWidth>row.scrollWidth-4)return L[L.length-1];L.forEach(function(l){var d=Math.abs(l.getBoundingClientRect().left-x);if(d<m){m=d;b=l}});return b},
+    centre=function(id,now){var r=chart.getBoundingClientRect(),d=$('.disc',stops[id].a).getBoundingClientRect();if(chart.scrollWidth>chart.clientWidth+4)chart.scrollTo({left:chart.scrollLeft+d.left+d.width/2-r.left-r.width/2,behavior:now||calm?'auto':'smooth'})},
+    put=function(x,y){mark.setAttribute('cx',x);mark.setAttribute('cy',y)},
+    pick=function(id,now){
+      var t=stops[id],li=$('.piers9 [data-p="'+id+'"]',bd),old=$('.piers9 .on',bd);if(!t||!li)return;
+      if(old!==li){
+        // keep the old photo up until the new one has arrived
+        var im=$('img',li),swap=function(){if(want!==id)return;old=$('.piers9 .on',bd);if(old===li)return;all('.was',bd).forEach(function(e){e.classList.remove('was')});old.classList.remove('on');old.classList.add('was');li.classList.remove('was');li.classList.add('on')};
+        want=id;im.loading='eager';if(im.complete&&im.naturalWidth||!im.decode)swap();else im.decode().then(swap,swap);
+      }else want=id;
+      for(var k in stops)stops[k].a.classList.toggle('on',k===id);
+      centre(id,now);
+      var from=at,me=++run,t0=performance.now();
+      if(now||calm){at=t.s;put(t.x,t.y);return}
+      requestAnimationFrame(function step(n){if(me!==run)return;var u=clamp((n-t0)/700,0,1),e=1-Math.pow(1-u,4);at=from+(t.s-from)*e;if(u<1){var q=route.getPointAtLength(at);put(q.x,q.y);requestAnimationFrame(step)}else put(t.x,t.y)});
+    };
+    mark.removeAttribute('hidden');setTimeout(function(){row.classList.add('js9')},0);pick($('.on',row).dataset.p,true);
+    if(swipe())row.scrollLeft=$('.on',row).offsetLeft-$('li',row).offsetLeft;
+    row.addEventListener('scroll',function(){if(swipe()&&performance.now()>busy){var l=near();if(l&&l.dataset.p!==want)pick(l.dataset.p)}},{passive:true});
+  }
 
   /* Home 3: the enquiry button takes the guest number with it */
   var go=$('.guests-go'),fg=$('#fg');

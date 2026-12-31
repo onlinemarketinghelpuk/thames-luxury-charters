@@ -9,7 +9,7 @@ Static HTML preview of the eight templates for the SilverStripe to WordPress mov
 | `site/` | The finished website. Open `site/index.html` in a browser, or deploy this folder |
 | `site/review/` | Page plan, redirects and open questions for the client |
 | `build/` | Python scripts that generate the pages from `content.json` |
-| `site/homes/` | The eight home page designs side by side. Home 1 is `site/index.html`, the others are `site/home-2/` to `site/home-8/` |
+| `site/homes/` | The nine home page designs side by side. Home 1 is `site/index.html`, the others are `site/home-2/` to `site/home-9/` |
 | `build/3d/` | Source of the 3D scenes on Home 2 to Home 5, Home 7 and Home 8 |
 | `design-system/MASTER.md` | Colours, type, components and rules |
 | `page-plan.csv`, `redirects.csv` | The same lists as spreadsheets |
@@ -19,7 +19,7 @@ Static HTML preview of the eight templates for the SilverStripe to WordPress mov
 - Colours and fonts: `site/css/brand.css`
 - Layout: `site/css/site.css`
 - Menus, forms, films and motion: `site/js/site.js`
-- Home page designs 2 to 8: `build/homes.py`, `site/css/homes.css` and `site/js/homes.js`. Pictures for the comparison page: `build/shots/`
+- Home page designs 2 to 9: `build/homes.py`, `site/css/homes.css` and `site/js/homes.js`. Pictures for the comparison page: `build/shots/`
 - 3D scenes: `build/3d/src/`, see below
 - Photo descriptions (alt text): `build/alt.json`, by file name. Landmark texts on Pier information: `build/landmarks.json`
 - Page content and templates: `build/build.py`, then run the commands below. Do not edit the HTML in `site/` by hand, because the build overwrites it.

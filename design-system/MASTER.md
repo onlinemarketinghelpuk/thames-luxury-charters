@@ -61,10 +61,36 @@ Same text, links and enquiry fields as Home 1. Homes 2 to 5 use only TLC's own f
 | Home 7, Waterline | The classic order of Home 1 seen from the surface of the river. The headline changes colour where the water crosses it; each boat floats in its own block of river; the map is a layered depth chart | Floating white header, morning sky, river blue, night |
 | Home 8, The river | The enquiry form stands on the left bank, the headline on the right, and Tower Bridge joins them. One 3D Thames winds down the whole page through a white model of London, seen from above. The Dixie Queen leads the way with the scroll, the fleet lies moored on the river, the piers stand along it, and it opens into the sea that carries the footer. The course is worked out from where the words and photographs stand, so it never runs under them | Porcelain, river blue, brass, night |
 
+## Home 9, Calm water
+Home 1 made calmer, with no 3D. Same links and enquiry fields; the text is the same apart from the landmark stories and the closing line, which come from the main website. Its colours are set on `body.h9` in `homes.css`, so no other page changes.
+
+| Name | Value | Use |
+|---|---|---|
+| Navy | `#14304f` | Headings, outline buttons, closing line of the footer |
+| Navy deep | `#0b1f36` | Top strip, button text |
+| Paper | `#f8f5ef` | Page, header and footer background |
+| River | `#86abc8` | Waterline, link underlines |
+| Pale water | `#dfe7ec` | Background of the boarding map only |
+| Brass | `#c39a6d` | Main buttons only |
+
+- First screen: navy headline on the paper, beside a sharp photo of the Elizabethan in its natural colours. The left edge of the photo fades into the paper before the boat begins. No film behind the words, no dark tint. On phones the photo stands below the words.
+- The enquiry bar is a flat strip below the first screen. No card, no shadow.
+- Boarding map: the landmark river of the main website, as a chart on pale water. Ten landmarks carry a line icon on a white disc and TLC's own words (`build/landmarks.json`). Only these ten are shown, as on the main website. Pointing at one, or reaching it with the keyboard, opens its photo, text and link below; up to 62rem wide the river and the photos are two rows to swipe, and each follows the other. Large photos come from the pier pages or TLC's library, because the main website's landmark photos are only 300px wide.
+- Reviews: TLC's Google rating beside the heading, linked to the listing and dated (`GOOGLE` in `build/homes.py`, read by hand on 30 December 2026: 4.8 from 133). Below it four reviews, all in view with nothing to click, each beside one of TLC's photos of that kind of event: two published by TLC (top row) and one short line each from two Google reviews (bottom row), with stars. All four have a round initial avatar. Guests' own Google photos are not copied; `FACE` in `build/homes.py` takes a photo once a guest has agreed. Whole sentences exactly as published; the build stops if a word of TLC's own differs. Stars appear only where Google shows them. Longer Google reviews belong in a live Google feed, not copied into the page. The photos show the kind of event, not that client's own day.
+- Button icons: one rule. An action has its own icon in front (envelope for Enquire, phone for Call, lines for Menu, play for the film); a link to another page has an arrow behind that moves a little on hover. Added by `icons9` in `build/homes.py`.
+- "Excellence every step of the way": all of the text on the left, the two dining photos beside it at the same height and running to the right edge. Below 62rem the photos sit in a row under the words.
+- "What are you planning?": kept short on purpose. Four square photos in one row, title and line below; two by two under 48rem.
+- Tower Bridge photo: a slim banner, about a third as tall as it is wide, cropped so the whole Dixie Queen and both raised sides of the bridge stay in view.
+- News: the three newest articles only, kept short on purpose: three equal cards in one row with a wide photo, date, reading time and title. Below 48rem they become a list with small photos. Photos over 1 MB on TLC's server get a compressed copy in `build/photos`, copied to `/img` by the build; check the size of each new article's photo.
+- Closing scene: the main website's line "Find out why it's wonderful on water", on navy beside a photo of the Elizabethan at dusk that fades in from the left. Kept short on purpose (about 420px on desktop). Below 48rem the photo sits under the words. The photo itself is not tinted.
+- Photos stand on the page without boxes. Corner radius 2px.
+- Fleet: the guest slider stands beside the heading. The smallest boat that holds the guests opens wide and the other two narrow; pointing at a boat opens that one.
+
+## Notes for all home designs
 - The Home 2 map is drawn from OpenStreetMap (`build/map/`): real streets, building shapes and heights. The line "Map data © OpenStreetMap contributors" must stay on the map.
 - TLC photos on Homes 2 to 5 are resized WebP copies in `site/img/photo/` (`build/photos.py`).
 - Boats on Homes 6 to 8 are modelled from TLC's own photographs and keep their real relative sizes.
-- Footers (`build/footers.py`) all hold the same text and links. Home 2: dusk violet with a peach river line and piers. Homes 3 to 8 keep the classic order (logo, contact, link columns, closing line) in the colours of their own header and closing scene: 3 night, carrying on from Tower Bridge at night, 4 indigo, which the river at dusk above it fades into, 5 purple, carrying on from the fireworks, 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into. Home 1 and all other pages keep the normal footer.
+- Footers (`build/footers.py`) all hold the same text and links. Home 2: dusk violet with a peach river line and piers. Homes 3 to 9 keep the classic order (logo, contact, link columns, closing line) in the colours of their own header and closing scene: 3 night, carrying on from Tower Bridge at night, 4 indigo, which the river at dusk above it fades into, 5 purple, carrying on from the fireworks, 6 night with brass dividers, 7 evening river blue that carries on from the closing scene, 8 the sea the river runs into, 9 the page's own off-white with navy type, a thin line under each heading and a navy closing line. Home 1 and all other pages keep the normal footer.
 - Words are always real page text, never part of a picture.
 - Every moving scene stops with the pause button. Reduced motion shows still scenes.
 - Scenes lower their resolution by themselves when a computer is slow.
